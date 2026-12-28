@@ -1,0 +1,33 @@
+2026-12-28 13:01:28 | H01 orig_label_same_income: R2=0.3137 (C1 25) 잔차 -0.000001 (C2 0) 최고 75
+2026-12-28 13:05:49 | H02 orig_risk_same_income: R2=0.2542 (C1 25) 잔차 +0.000000 (C2 0) 최고 75
+2026-12-28 13:08:56 | H03 orig_count_same_income: R2=0.6074 (C1 20) 잔차 +0.000000 (C2 0) 최고 70
+2026-12-28 13:12:04 | H04 orig_label_income_window: R2=0.9016 (C1 10) 잔차 +0.000002 (C2 0) 최고 60
+2026-12-28 13:15:32 | H05 orig_model_pred: R2=0.9978 (C1 0) 잔차 -0.000000 (C2 0) 최고 50
+2026-12-28 13:15:32 | [가설 목록 처리 끝]
+2026-12-28 13:16:56 | 간이 검사 양성 대조 income_mod1000: +0.000255
+2026-12-28 13:16:57 | H06 same_income_others_burnout_score: 간이 검사 +0.000010
+2026-12-28 13:16:57 | H07 same_income_others_engagement_score: 간이 검사 +0.000062
+2026-12-28 13:16:58 | H08 same_income_others_manager_support_score: 간이 검사 +0.000018
+2026-12-28 13:16:58 | H09 same_income_others_overtime_hours_per_week: 간이 검사 +0.000000
+2026-12-28 13:16:59 | H10 same_digits_others_burnout_score: 간이 검사 +0.000063
+2026-12-28 13:16:59 | H11 same_digits_others_engagement_score: 간이 검사 +0.000044
+2026-12-28 13:17:00 | H12 same_digits_others_manager_support_score: 간이 검사 +0.000070
+2026-12-28 13:17:00 | H13 same_digits_others_overtime_hours_per_week: 간이 검사 +0.000010
+2026-12-28 13:17:00 | H14 id_block_2000: 간이 검사 +0.000000
+2026-12-28 13:17:01 | H15 id_mod_1000: 간이 검사 +0.000000
+2026-12-28 13:17:12 | H16 dist_to_original: 간이 검사 +0.000000
+2026-12-28 13:17:13 | H17 n_values_unseen_in_original: 간이 검사 +0.000000
+2026-12-28 13:17:13 | H18 income_digit_matches_score_decimals: 간이 검사 +0.000000
+2026-12-28 13:17:13 | [간이 검사 끝]
+2026-12-28 13:30:24 | 간이 검사 양성 대조 income_mod1000: +0.000255
+2026-12-28 13:30:25 | H19 id_neighbors_label_rate: 간이 검사 +0.000000
+2026-12-28 13:36:57 | H20 similar_rows_label_rate: 간이 검사 +0.000000
+2026-12-28 13:40:49 | 간이 검사 양성 대조 income_mod1000: +0.000255
+2026-12-28 13:44:48 | 닮은 행 찾기 Fold 1/5 완료
+2026-12-28 13:47:56 | 닮은 행 찾기 Fold 2/5 완료
+2026-12-28 13:51:13 | 닮은 행 찾기 Fold 3/5 완료
+2026-12-28 13:54:19 | 닮은 행 찾기 Fold 4/5 완료
+2026-12-28 13:57:24 | 닮은 행 찾기 Fold 5/5 완료
+2026-12-28 13:57:25 | H21 distance_to_100th_neighbor: 간이 검사 +0.000000
+2026-12-28 13:57:26 | H22 income_vs_role_level_peers: 간이 검사 +0.000000
+2026-12-28 13:57:26 | [간이 검사 끝]

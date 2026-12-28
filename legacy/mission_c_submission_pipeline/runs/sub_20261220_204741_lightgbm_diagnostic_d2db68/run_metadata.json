@@ -1,0 +1,524 @@
+{
+  "run_id": "sub_20261220_204741_lightgbm_diagnostic_d2db68",
+  "timestamp": "2026-12-20T20:47:41",
+  "status": "completed",
+  "code_version_note": "2026-12-20 재구성본 (원본 소스가 0바이트로 발견되어 재작성)",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3",
+    "lightgbm": "4.6.0"
+  },
+  "model_spec": {
+    "key": "lightgbm_diagnostic",
+    "family": "lightgbm",
+    "display_name": "LightGBM (Diagnostic Config)",
+    "description": "기존 진단 실험(EXP-2C)과 동일한 설정의 GBDT 모델 (최종 우승 모델로 확정된 것이 아님 — 별도 실행 옵션)",
+    "params": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbose": -1
+    },
+    "preprocessing_note": "수치형 원본 유지 + 범주형/bool을 Train 기준 categories의 pandas.Categorical로 변환 (미관측 범주 발생 시 unknown_category_policy 적용)",
+    "reference_holdout_note": "단일 Stratified 80:20 Holdout 참고치 ROC-AUC=0.835142 (주의: 단일 분할 결과이며 최종 모델 우위 확정 아님. 전체 Train 재학습본)"
+  },
+  "data_config": {
+    "train_path": "C:\\Github_public\\kaggle-playground\\2026-12\\train.csv",
+    "test_path": "C:\\Github_public\\kaggle-playground\\2026-12\\test.csv",
+    "sample_submission_path": "C:\\Github_public\\kaggle-playground\\2026-12\\sample_submission.csv",
+    "id_col": "id",
+    "target_col": "attrition",
+    "treat_bool_as_categorical": true,
+    "unknown_category_policy": "error"
+  },
+  "training_mode": "full_train_refit_for_test_inference",
+  "kaggle_auto_submit": false,
+  "warnings": [],
+  "errors": [],
+  "timings": {
+    "data_load_sec": 4.3908,
+    "input_inspection_sec": 1.7368,
+    "model_fit_sec": 29.3225,
+    "test_predict_sec": 3.8387,
+    "write_csv_sec": 0.8496,
+    "verification_sec": 0.4763,
+    "total_elapsed_sec": 44.3159
+  },
+  "output_paths": {
+    "run_dir": "C:\\Github_public\\kaggle-playground\\2026-12\\mission_c_submission_pipeline\\runs\\sub_20261220_204741_lightgbm_diagnostic_d2db68",
+    "submission_csv": "C:\\Github_public\\kaggle-playground\\2026-12\\mission_c_submission_pipeline\\runs\\sub_20261220_204741_lightgbm_diagnostic_d2db68\\submission.csv",
+    "metadata_json": "C:\\Github_public\\kaggle-playground\\2026-12\\mission_c_submission_pipeline\\runs\\sub_20261220_204741_lightgbm_diagnostic_d2db68\\run_metadata.json",
+    "verification_report_md": "C:\\Github_public\\kaggle-playground\\2026-12\\mission_c_submission_pipeline\\runs\\sub_20261220_204741_lightgbm_diagnostic_d2db68\\verification_report.md"
+  },
+  "input_inspection": {
+    "train_shape": [
+      699689,
+      29
+    ],
+    "test_shape": [
+      299867,
+      28
+    ],
+    "sample_submission_shape": [
+      299867,
+      2
+    ],
+    "train_columns": [
+      "id",
+      "age",
+      "job_level",
+      "monthly_income",
+      "stock_option_level",
+      "salary_hike_pct",
+      "years_at_company",
+      "total_working_years",
+      "years_since_promotion",
+      "num_prior_companies",
+      "commute_minutes",
+      "overtime_hours_per_week",
+      "business_travel_days_per_year",
+      "training_hours",
+      "manager_support_score",
+      "burnout_score",
+      "engagement_score",
+      "work_life_balance_score",
+      "performance_rating",
+      "last_review_score",
+      "perceived_ai_job_risk",
+      "gender",
+      "marital_status",
+      "education_level",
+      "department",
+      "job_role",
+      "work_mode",
+      "uses_ai_tools_at_work",
+      "attrition"
+    ],
+    "test_columns": [
+      "id",
+      "age",
+      "job_level",
+      "monthly_income",
+      "stock_option_level",
+      "salary_hike_pct",
+      "years_at_company",
+      "total_working_years",
+      "years_since_promotion",
+      "num_prior_companies",
+      "commute_minutes",
+      "overtime_hours_per_week",
+      "business_travel_days_per_year",
+      "training_hours",
+      "manager_support_score",
+      "burnout_score",
+      "engagement_score",
+      "work_life_balance_score",
+      "performance_rating",
+      "last_review_score",
+      "perceived_ai_job_risk",
+      "gender",
+      "marital_status",
+      "education_level",
+      "department",
+      "job_role",
+      "work_mode",
+      "uses_ai_tools_at_work"
+    ],
+    "column_diff_train_minus_test": [
+      "attrition"
+    ],
+    "column_diff_test_minus_train": [],
+    "dtype_differences_train_vs_test": [],
+    "feature_cols": [
+      "age",
+      "job_level",
+      "monthly_income",
+      "stock_option_level",
+      "salary_hike_pct",
+      "years_at_company",
+      "total_working_years",
+      "years_since_promotion",
+      "num_prior_companies",
+      "commute_minutes",
+      "overtime_hours_per_week",
+      "business_travel_days_per_year",
+      "training_hours",
+      "manager_support_score",
+      "burnout_score",
+      "engagement_score",
+      "work_life_balance_score",
+      "performance_rating",
+      "last_review_score",
+      "perceived_ai_job_risk",
+      "gender",
+      "marital_status",
+      "education_level",
+      "department",
+      "job_role",
+      "work_mode",
+      "uses_ai_tools_at_work"
+    ],
+    "numeric_cols": [
+      "age",
+      "job_level",
+      "monthly_income",
+      "stock_option_level",
+      "salary_hike_pct",
+      "years_at_company",
+      "total_working_years",
+      "years_since_promotion",
+      "num_prior_companies",
+      "commute_minutes",
+      "overtime_hours_per_week",
+      "business_travel_days_per_year",
+      "training_hours",
+      "manager_support_score",
+      "burnout_score",
+      "engagement_score",
+      "work_life_balance_score",
+      "performance_rating",
+      "last_review_score",
+      "perceived_ai_job_risk"
+    ],
+    "categorical_cols": [
+      "gender",
+      "marital_status",
+      "education_level",
+      "department",
+      "job_role",
+      "work_mode",
+      "uses_ai_tools_at_work"
+    ],
+    "bool_cols": [
+      "uses_ai_tools_at_work"
+    ],
+    "id_integrity": {
+      "id_col": "id",
+      "train_id_dtype": "int64",
+      "test_id_dtype": "int64",
+      "sample_id_dtype": "int64",
+      "train_id_range": [
+        0,
+        699688
+      ],
+      "test_id_range": [
+        699689,
+        999555
+      ],
+      "sample_id_range": [
+        699689,
+        999555
+      ],
+      "train_id_missing": 0,
+      "test_id_missing": 0,
+      "sample_id_missing": 0,
+      "train_id_duplicates": 0,
+      "test_id_duplicates": 0,
+      "sample_id_duplicates": 0,
+      "train_test_id_overlap": 0,
+      "test_vs_sample_length_match": true,
+      "test_vs_sample_set_match": true,
+      "test_vs_sample_order_exact_match": true
+    },
+    "missing_values": {
+      "train_missing_by_col": {},
+      "test_missing_by_col": {},
+      "target_missing": 0
+    },
+    "infinite_values": {
+      "train_inf_by_col": {},
+      "test_inf_by_col": {}
+    },
+    "unknown_category_policy": "error",
+    "total_unseen_test_rows": 0,
+    "categorical_unseen_check": {
+      "gender": {
+        "train_nunique": 4,
+        "test_nunique": 4,
+        "train_categories": [
+          "Female",
+          "Male",
+          "Non-binary",
+          "Prefer not to say"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      },
+      "marital_status": {
+        "train_nunique": 3,
+        "test_nunique": 3,
+        "train_categories": [
+          "Divorced",
+          "Married",
+          "Single"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      },
+      "education_level": {
+        "train_nunique": 4,
+        "test_nunique": 4,
+        "train_categories": [
+          "Bachelors",
+          "High School",
+          "Masters",
+          "PhD"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      },
+      "department": {
+        "train_nunique": 8,
+        "test_nunique": 8,
+        "train_categories": [
+          "Customer Support",
+          "Engineering",
+          "Finance",
+          "Human Resources",
+          "Marketing",
+          "Operations",
+          "Research & Development",
+          "Sales"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      },
+      "job_role": {
+        "train_nunique": 25,
+        "test_nunique": 25,
+        "train_categories": [
+          "Account Executive",
+          "Accountant",
+          "Content Strategist",
+          "Customer Success Manager",
+          "Data Engineer",
+          "Engineering Manager",
+          "Finance Manager",
+          "Financial Analyst",
+          "Growth Manager",
+          "HR Business Partner",
+          "HR Manager",
+          "Marketing Specialist",
+          "Operations Analyst",
+          "Operations Manager",
+          "Product Researcher",
+          "Program Manager",
+          "QA Engineer",
+          "R&D Manager",
+          "Recruiter",
+          "Research Scientist",
+          "Sales Development Rep",
+          "Sales Manager",
+          "Software Engineer",
+          "Support Specialist",
+          "Support Team Lead"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      },
+      "work_mode": {
+        "train_nunique": 3,
+        "test_nunique": 3,
+        "train_categories": [
+          "Hybrid",
+          "Onsite",
+          "Remote"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      },
+      "uses_ai_tools_at_work": {
+        "train_nunique": 2,
+        "test_nunique": 2,
+        "train_categories": [
+          "False",
+          "True"
+        ],
+        "unseen_in_test": [],
+        "unseen_test_row_count": 0,
+        "present_in_train_only": []
+      }
+    }
+  },
+  "target_info": {
+    "mapping": {
+      "No": 0,
+      "Yes": 1
+    },
+    "positive_count": 124487,
+    "negative_count": 575202,
+    "positive_ratio": 0.17791762
+  },
+  "model_fit_details": {
+    "transformed_dim": 27,
+    "train_categories": {
+      "gender": [
+        "Female",
+        "Male",
+        "Non-binary",
+        "Prefer not to say"
+      ],
+      "marital_status": [
+        "Divorced",
+        "Married",
+        "Single"
+      ],
+      "education_level": [
+        "Bachelors",
+        "High School",
+        "Masters",
+        "PhD"
+      ],
+      "department": [
+        "Customer Support",
+        "Engineering",
+        "Finance",
+        "Human Resources",
+        "Marketing",
+        "Operations",
+        "Research & Development",
+        "Sales"
+      ],
+      "job_role": [
+        "Account Executive",
+        "Accountant",
+        "Content Strategist",
+        "Customer Success Manager",
+        "Data Engineer",
+        "Engineering Manager",
+        "Finance Manager",
+        "Financial Analyst",
+        "Growth Manager",
+        "HR Business Partner",
+        "HR Manager",
+        "Marketing Specialist",
+        "Operations Analyst",
+        "Operations Manager",
+        "Product Researcher",
+        "Program Manager",
+        "QA Engineer",
+        "R&D Manager",
+        "Recruiter",
+        "Research Scientist",
+        "Sales Development Rep",
+        "Sales Manager",
+        "Software Engineer",
+        "Support Specialist",
+        "Support Team Lead"
+      ],
+      "work_mode": [
+        "Hybrid",
+        "Onsite",
+        "Remote"
+      ],
+      "uses_ai_tools_at_work": [
+        "False",
+        "True"
+      ]
+    },
+    "fit_warnings": [],
+    "n_trees": 500,
+    "predict_unseen_to_nan": {}
+  },
+  "verification": {
+    "all_passed": true,
+    "checks": {
+      "column_names_and_order_exact": true,
+      "row_count_matches_test": true,
+      "row_count_matches_sample": true,
+      "id_no_missing": true,
+      "id_no_duplicates": true,
+      "id_set_matches_sample": true,
+      "id_order_matches_sample": true,
+      "id_order_matches_test": true,
+      "pred_is_numeric_dtype": true,
+      "pred_no_missing": true,
+      "pred_no_non_numeric_values": true,
+      "pred_no_infinite_values": true,
+      "pred_in_0_1_range": true,
+      "pred_is_continuous_probability_not_binary": true,
+      "pred_is_not_constant": true
+    },
+    "checks_not_required": [],
+    "file_path": "C:\\Github_public\\kaggle-playground\\2026-12\\mission_c_submission_pipeline\\runs\\sub_20261220_204741_lightgbm_diagnostic_d2db68\\submission.csv",
+    "file_size_bytes": 8373941,
+    "submission_shape": [
+      299867,
+      2
+    ],
+    "columns": [
+      "id",
+      "attrition"
+    ],
+    "id_missing_count": 0,
+    "id_duplicate_count": 0,
+    "pred_missing_count": 0,
+    "pred_non_numeric_count": 0,
+    "pred_infinite_count": 0,
+    "pred_unique_values": 299867,
+    "prediction_summary": {
+      "min": 0.00110034,
+      "q01": 0.00395656,
+      "q25": 0.03453614,
+      "median": 0.10136298,
+      "mean": 0.17799839,
+      "std": 0.19183773,
+      "q75": 0.25977966,
+      "q99": 0.77966003,
+      "max": 0.95334572,
+      "train_actual_pos_ratio": 0.17791762,
+      "abs_diff_mean_prob_vs_train_rate": 8.077e-05
+    },
+    "head_3": [
+      {
+        "id": 699689,
+        "attrition": 0.3159969364581009
+      },
+      {
+        "id": 699690,
+        "attrition": 0.0269434794512652
+      },
+      {
+        "id": 699691,
+        "attrition": 0.1521444747709453
+      }
+    ],
+    "tail_3": [
+      {
+        "id": 999553,
+        "attrition": 0.0586019183725427
+      },
+      {
+        "id": 999554,
+        "attrition": 0.045504458722146
+      },
+      {
+        "id": 999555,
+        "attrition": 0.0208651754837736
+      }
+    ]
+  },
+  "comparison_with_previous": {
+    "previous_file": "runs\\sub_20261220_202524_lightgbm_diagnostic_f8a697\\submission.csv",
+    "rows_new": 299867,
+    "rows_old": 299867,
+    "ids_only_in_new": 0,
+    "ids_only_in_old": 0,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "n_diff_gt_1e-9": 0,
+    "pearson_corr": 1.0
+  }
+}

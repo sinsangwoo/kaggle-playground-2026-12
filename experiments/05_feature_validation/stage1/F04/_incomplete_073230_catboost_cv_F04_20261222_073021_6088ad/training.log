@@ -1,0 +1,45 @@
+12-22 07:30:21 | INFO    | ========================================================================================================================================================================================
+12-22 07:30:21 | INFO    | CatBoost K-Fold 학습 로그  |  run_id=6088ad  |  시작 2026-12-22 07:30:21
+12-22 07:30:21 | INFO    | 실험 폴더: C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1\F04\catboost_cv_F04_20261222_073021_6088ad
+12-22 07:30:21 | INFO    | 실행 명령: python C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1\F04 --tag F04 --features avg_years_per_company
+12-22 07:30:21 | INFO    | ========================================================================================================================================================================================
+12-22 07:30:21 | INFO    | [③ 학습 설정 및 환경 정보]
+12-22 07:30:21 | INFO    |   Model                     : CatBoostClassifier
+12-22 07:30:21 | INFO    |   Learning Rate             : 0.08
+12-22 07:30:21 | INFO    |   Depth                     : 6
+12-22 07:30:21 | INFO    |   Iterations (최대)         : 4,000
+12-22 07:30:21 | INFO    |   Loss Function             : Logloss
+12-22 07:30:21 | INFO    |   Eval Metric               : AUC:hints=skip_train~false  (조기 종료와 Best Iteration 판단 기준)
+12-22 07:30:21 | INFO    |   Random Seed               : 42
+12-22 07:30:21 | INFO    |   L2 Leaf Reg               : 3.0
+12-22 07:30:21 | INFO    |   Early Stopping            : 200회 개선 없으면 중단, use_best_model=True
+12-22 07:30:21 | INFO    |   Cross Validation          : StratifiedKFold n_splits=5, shuffle=True, random_state=42
+12-22 07:30:21 | INFO    |   환경                      : Python 3.13.12 | catboost 1.2.10 | scikit-learn 1.8.0 | pandas 3.0.2 | numpy 2.4.4
+12-22 07:30:21 | INFO    |   플랫폼                    : Windows-11-10.0.26300-SP0 | CPU 12개
+12-22 07:30:21 | INFO    | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12-22 07:30:21 | INFO    | [데이터 로드 및 점검]
+12-22 07:30:33 | INFO    |   Train                     : 699,689행 x 30열
+12-22 07:30:33 | INFO    |   Test                      : 299,867행 x 29열
+12-22 07:30:33 | INFO    |   Feature Count             : 28개 (수치형 21 / 범주형·bool 7)
+12-22 07:30:33 | INFO    |   범주형 Feature            : gender, marital_status, education_level, department, job_role, work_mode, uses_ai_tools_at_work
+12-22 07:30:33 | INFO    |   타깃 양성 비율            : 17.7918% (124,487건)
+12-22 07:30:33 | INFO    |   결측치 (Train / Test)     : 0 / 0
+12-22 07:30:33 | INFO    |   Test 미관측 범주          : 없음
+12-22 07:30:34 | INFO    |   Dataset Size (학습/검증)  : Fold1 559,751/139,938, Fold2 559,751/139,938, Fold3 559,751/139,938, Fold4 559,751/139,938, Fold5 559,752/139,937
+12-22 07:30:37 | INFO    | ========================================================================================================================================================================================
+12-22 07:30:37 | INFO    | [Fold 1/5] 학습 시작  |  학습 559,751행 (양성 17.7918%)  |  검증 139,938행 (양성 17.7915%)
+12-22 07:30:37 | INFO    | 표 항목 안내:
+12-22 07:30:37 | INFO    |   Iter / Total  = Current Iteration / Total Iterations (설정한 최대 반복 횟수)
+12-22 07:30:37 | INFO    |   Progress      = 최대 반복 대비 학습 진행률 (조기 종료되면 100%에 닿기 전에 끝날 수 있음)
+12-22 07:30:37 | INFO    |   Elapsed       = 이 Fold에서 지금까지 경과한 시간
+12-22 07:30:37 | INFO    |   Remain        = 이 Fold의 예상 잔여 시간 (최근 50회 평균 반복 시간 x 남은 반복 수, 조기 종료 시 더 짧아짐)
+12-22 07:30:37 | INFO    |   ms/iter       = Iteration Time, 최근 50회 평균 반복당 소요 시간(밀리초)
+12-22 07:30:37 | INFO    |   TrainAUC      = Training AUC (CatBoost 내부 learn 지표), ValidAUC = Validation AUC
+12-22 07:30:37 | INFO    |   TrainLoss     = Training Loss (Logloss), ValidLoss = Validation Loss (Logloss)
+12-22 07:30:37 | INFO    |   Best ValidAUC = 지금까지의 최고 Validation AUC와 그 반복(Best Iteration). 행 끝 '*'는 이번 행이 최고 기록
+12-22 07:30:37 | INFO    |   Patience      = 최고 기록 이후 개선 없이 지난 반복 수 / 조기 종료 기준
+12-22 07:30:37 | INFO    |   Run Remain    = 남은 Fold까지 포함한 전체 예상 잔여 시간
+12-22 07:30:37 | INFO    | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12-22 07:30:37 | INFO    |    Iter / Total |              Progress |  Elapsed |   Remain | ms/iter | TrainAUC | ValidAUC | TrainLoss | ValidLoss |  Best ValidAUC @Iter |  Patience | Run Remain
+12-22 07:30:37 | INFO    | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12-22 07:30:38 | INFO    |      1 / 4,000  | [............]   0.0% | 00:00:01 | 01:04:25 |   966.6 | 0.798109 | 0.798549 |  0.631863 |  0.631794 |          0.798549 @1 |     0/200 |   05:22:11 *

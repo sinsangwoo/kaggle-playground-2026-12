@@ -1,0 +1,121 @@
+﻿pair,feature,group,n_samples,mean_abs_diff,q95_abs_diff
+catboost vs random_forest,work_mode,Onsite,39123,0.030974466205060485,0.09523754326802945
+catboost vs random_forest,job_role,HR Business Partner,1748,0.027806800589820834,0.09277747062706655
+catboost vs random_forest,job_role,Research Scientist,2993,0.026778696133134876,0.08805066717677178
+catboost vs random_forest,job_role,Recruiter,909,0.026651104610996373,0.08673299344903022
+catboost vs random_forest,department,Human Resources,4429,0.026429075182586657,0.08700828731610423
+catboost vs random_forest,education_level,High School,7748,0.0263220605969594,0.08279713961884855
+catboost vs random_forest,job_role,Sales Development Rep,6836,0.025919897754115535,0.07461653040805918
+catboost vs random_forest,job_role,Operations Analyst,6401,0.025917605139009633,0.08296327822369892
+catboost vs random_forest,job_role,Support Specialist,7559,0.025914559860838588,0.07301753029694116
+catboost vs random_forest,job_role,Account Executive,8091,0.025666575391154734,0.07550373850673461
+catboost vs random_forest,department,Research & Development,8612,0.025646603937009113,0.08385330605171698
+catboost vs random_forest,education_level,PhD,5393,0.025453724256622633,0.07866169271922567
+catboost vs random_forest,job_role,Software Engineer,12063,0.02545343933268865,0.08600091514954886
+catboost vs random_forest,job_role,QA Engineer,11494,0.025410169935404705,0.08415644157520462
+catboost vs random_forest,department,Customer Support,21236,0.025395358685987156,0.07349078503829165
+catboost vs random_forest,job_role,Accountant,3363,0.025389510464470636,0.07893926196463241
+catboost vs random_forest,job_role,Content Strategist,2933,0.02534134599159628,0.08237439086509149
+catboost vs random_forest,job_role,Data Engineer,10252,0.025273883121438134,0.08507404749083772
+catboost vs random_forest,job_role,Product Researcher,3175,0.02524456804189229,0.08127224501201517
+catboost vs random_forest,job_role,Support Team Lead,7837,0.025181739361808234,0.07271410043909021
+catboost vs random_forest,job_role,Financial Analyst,3070,0.02515526013211582,0.07717578260804893
+catboost vs random_forest,department,Sales,23373,0.02514352573241431,0.07332986832007453
+catboost vs random_forest,education_level,Bachelors,82485,0.02509526939466307,0.07958238129038046
+catboost vs random_forest,job_role,Customer Success Manager,5840,0.02500999789196118,0.0745340631444351
+catboost vs random_forest,department,Operations,17239,0.024994165923704476,0.07902797044946185
+catboost vs random_forest,job_role,HR Manager,1772,0.024956113127129663,0.08063608756850703
+catboost vs random_forest,department,Finance,9209,0.024947454880301534,0.07690803524725714
+catboost vs random_forest,department,Engineering,45153,0.024892890464743488,0.08355451134788491
+catboost vs random_forest,job_role,Marketing Specialist,3001,0.024877131394602035,0.08106984631642677
+catboost vs random_forest,education_level,Masters,44312,0.02484440936516477,0.07771071495115192
+catboost vs random_forest,job_role,R&D Manager,2446,0.024783052863869066,0.08023516158161602
+catboost vs random_forest,department,Marketing,10687,0.024572041885901525,0.08006174487141013
+catboost vs random_forest,job_role,Operations Manager,5798,0.024476896018227307,0.07660157615930956
+catboost vs random_forest,job_role,Program Manager,5043,0.024407213754653986,0.07515695687071008
+catboost vs random_forest,job_role,Finance Manager,2775,0.024174948207702957,0.07578254977646787
+catboost vs random_forest,work_mode,Hybrid,72184,0.024169719712611885,0.07319240246138586
+catboost vs random_forest,job_role,Sales Manager,8445,0.024012514317781168,0.06964220743291236
+catboost vs random_forest,job_role,Growth Manager,4753,0.023901458534421785,0.07704971931017315
+catboost vs random_forest,job_role,Engineering Manager,11341,0.023436243676584333,0.07879534363796897
+catboost vs random_forest,work_mode,Remote,28631,0.019406340510405316,0.06231668770109475
+lightgbm vs catboost,work_mode,Onsite,39123,0.017927592377921346,0.05573788082344828
+lightgbm vs catboost,job_role,Product Researcher,3175,0.01672871980929533,0.05830364817870368
+lightgbm vs catboost,education_level,High School,7748,0.01606716992502539,0.053819202076090505
+lightgbm vs catboost,job_role,Financial Analyst,3070,0.01599548594733448,0.053467706445671205
+lightgbm vs catboost,job_role,HR Business Partner,1748,0.015916846006638403,0.05272798031344089
+lightgbm vs catboost,job_role,Operations Analyst,6401,0.01566486101755718,0.05163362154318629
+lightgbm vs catboost,education_level,PhD,5393,0.01565075565036137,0.052686405198165996
+lightgbm vs catboost,job_role,Sales Development Rep,6836,0.015502359748775191,0.05120254234710949
+lightgbm vs catboost,department,Research & Development,8612,0.015409468255517639,0.05312554178999271
+lightgbm vs catboost,department,Finance,9209,0.015372783403585007,0.051583725160090244
+lightgbm vs catboost,job_role,Marketing Specialist,3001,0.015356806186600716,0.05246499830309973
+lightgbm vs catboost,department,Human Resources,4429,0.01534604292064776,0.0525994535105399
+lightgbm vs catboost,job_role,Content Strategist,2933,0.015293248247770138,0.049340288215083995
+lightgbm vs catboost,job_role,Support Team Lead,7837,0.015285046586645557,0.050473457051328614
+lightgbm vs catboost,job_role,Accountant,3363,0.015247601296432935,0.051045947861631635
+lightgbm vs catboost,department,Operations,17239,0.015188599907822913,0.05136878483963892
+lightgbm vs catboost,job_role,HR Manager,1772,0.015110217308972187,0.05291307504108354
+lightgbm vs catboost,department,Marketing,10687,0.015039825867926116,0.05100097492692451
+lightgbm vs catboost,job_role,Program Manager,5043,0.014973805134214764,0.05217329156626892
+lightgbm vs catboost,job_role,Operations Manager,5798,0.014849868039220991,0.05051765773699628
+lightgbm vs catboost,job_role,Finance Manager,2775,0.01483158456657694,0.05101238384939642
+lightgbm vs catboost,department,Customer Support,21236,0.014817698369177974,0.048932913530523744
+lightgbm vs catboost,job_role,Research Scientist,2993,0.014765526323264118,0.0510223703410614
+lightgbm vs catboost,job_role,Recruiter,909,0.014708110235914498,0.05171140841278129
+lightgbm vs catboost,job_role,Growth Manager,4753,0.014680082355679837,0.05126443813719055
+lightgbm vs catboost,department,Sales,23373,0.014677523070932971,0.04857802317892152
+lightgbm vs catboost,education_level,Bachelors,82485,0.014654930553564703,0.04881149495990027
+lightgbm vs catboost,job_role,Customer Success Manager,5840,0.014644073900383194,0.048078962354596765
+lightgbm vs catboost,job_role,Account Executive,8091,0.014620117971325534,0.047461047802984574
+lightgbm vs catboost,job_role,R&D Manager,2446,0.014486817252915897,0.047884075471922624
+lightgbm vs catboost,job_role,Support Specialist,7559,0.014467302670999393,0.04745391504603002
+lightgbm vs catboost,education_level,Masters,44312,0.014424749903774214,0.04938898985171566
+lightgbm vs catboost,job_role,QA Engineer,11494,0.014351840077674179,0.04741587632010722
+lightgbm vs catboost,job_role,Software Engineer,12063,0.0142353979483353,0.046752065322031085
+lightgbm vs catboost,work_mode,Hybrid,72184,0.014174657792170363,0.047468307352550164
+lightgbm vs catboost,job_role,Data Engineer,10252,0.014116071485973656,0.04733703196928162
+lightgbm vs catboost,job_role,Sales Manager,8445,0.014056928620981079,0.04747219987624515
+lightgbm vs catboost,department,Engineering,45153,0.0140491044450286,0.04703131218737145
+lightgbm vs catboost,job_role,Engineering Manager,11341,0.013490928587719126,0.04653841468900194
+lightgbm vs catboost,work_mode,Remote,28631,0.011607339163035886,0.043234022053885685
+lightgbm vs random_forest,work_mode,Onsite,39123,0.035661036864026545,0.10725057028151162
+lightgbm vs random_forest,job_role,Product Researcher,3175,0.03252302214629979,0.11229025543516716
+lightgbm vs random_forest,job_role,HR Business Partner,1748,0.03241067460480257,0.10297543696808653
+lightgbm vs random_forest,education_level,High School,7748,0.03136667835804441,0.09577796806249342
+lightgbm vs random_forest,job_role,Program Manager,5043,0.031215065598074375,0.10085659950771966
+lightgbm vs random_forest,job_role,Accountant,3363,0.03093809874811265,0.09725153919064053
+lightgbm vs random_forest,job_role,Research Scientist,2993,0.030848818882880387,0.1018119966880953
+lightgbm vs random_forest,department,Research & Development,8612,0.030744224970853967,0.10385556079641362
+lightgbm vs random_forest,education_level,PhD,5393,0.03057694942158714,0.09899568477859469
+lightgbm vs random_forest,job_role,Sales Development Rep,6836,0.030481454748908527,0.08797709604978002
+lightgbm vs random_forest,job_role,Software Engineer,12063,0.030318559176582598,0.1011077603382825
+lightgbm vs random_forest,department,Operations,17239,0.030018992980874543,0.09669616352548295
+lightgbm vs random_forest,job_role,Operations Analyst,6401,0.029955859868606112,0.09395952963322435
+lightgbm vs random_forest,department,Human Resources,4429,0.029896880939529087,0.09660227027449467
+lightgbm vs random_forest,job_role,Data Engineer,10252,0.02986900176375369,0.10146793320119761
+lightgbm vs random_forest,job_role,QA Engineer,11494,0.02986058806831214,0.09984480150096622
+lightgbm vs random_forest,department,Finance,9209,0.0298514428427415,0.09382984097672138
+lightgbm vs random_forest,job_role,Finance Manager,2775,0.029741729466128658,0.09741357775201663
+lightgbm vs random_forest,job_role,Marketing Specialist,3001,0.029680563058633896,0.09790432486531175
+lightgbm vs random_forest,department,Engineering,45153,0.029576655221105627,0.0996107038352173
+lightgbm vs random_forest,education_level,Bachelors,82485,0.029495453485658917,0.09370191321118682
+lightgbm vs random_forest,job_role,Support Specialist,7559,0.029488455994383322,0.0868837702300331
+lightgbm vs random_forest,department,Marketing,10687,0.02932610613538672,0.09439795196982378
+lightgbm vs random_forest,department,Sales,23373,0.02929520997829614,0.08684091914358003
+lightgbm vs random_forest,job_role,Growth Manager,4753,0.029236705037258077,0.09398601511644311
+lightgbm vs random_forest,education_level,Masters,44312,0.02922364703469803,0.0941050636770643
+lightgbm vs random_forest,job_role,Content Strategist,2933,0.029108929715012635,0.0922685746101545
+lightgbm vs random_forest,job_role,Recruiter,909,0.02909708180138966,0.09112805900643857
+lightgbm vs random_forest,job_role,Operations Manager,5798,0.02904262441848713,0.0951899364344253
+lightgbm vs random_forest,job_role,Account Executive,8091,0.029020508375832855,0.08731929962190933
+lightgbm vs random_forest,department,Customer Support,21236,0.028849104339725692,0.08470419071001117
+lightgbm vs random_forest,job_role,Financial Analyst,3070,0.028764248708413136,0.08670199681631482
+lightgbm vs random_forest,work_mode,Hybrid,72184,0.028741510454042052,0.09036352842764217
+lightgbm vs random_forest,job_role,Support Team Lead,7837,0.028691270120213462,0.08375098679064528
+lightgbm vs random_forest,job_role,Sales Manager,8445,0.02858380146108096,0.08472928900423135
+lightgbm vs random_forest,job_role,R&D Manager,2446,0.02829591857587777,0.09563596221698648
+lightgbm vs random_forest,job_role,Engineering Manager,11341,0.02824999930458869,0.09569291497767629
+lightgbm vs random_forest,job_role,Customer Success Manager,5840,0.02823336591862301,0.08354972123424206
+lightgbm vs random_forest,job_role,HR Manager,1772,0.027827414850178468,0.08945241383042409
+lightgbm vs random_forest,work_mode,Remote,28631,0.02326070708214803,0.07952140644563895

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "income_mod500",
+    "divisor": 500,
+    "r2": 0.8629840931483759,
+    "C1": 15,
+    "residual_delta": 0.0001613595467798712,
+    "C2": 25,
+    "max_total": 90,
+    "state": "학습 완료: 75점"
+  },
+  {
+    "name": "income_mod250",
+    "divisor": 250,
+    "r2": 0.7699940627785344,
+    "C1": 20,
+    "residual_delta": 9.393233576493465e-05,
+    "C2": 18,
+    "max_total": 88,
+    "state": "탈락"
+  },
+  {
+    "name": "income_mod200",
+    "divisor": 200,
+    "r2": 0.7268764164513731,
+    "C1": 20,
+    "residual_delta": 8.261848811308425e-05,
+    "C2": 18,
+    "max_total": 88,
+    "state": "탈락"
+  },
+  {
+    "name": "income_mod2000",
+    "divisor": 2000,
+    "r2": 0.9489970585598996,
+    "C1": 10,
+    "residual_delta": 0.0002637572068833194,
+    "C2": 25,
+    "max_total": 85,
+    "state": "탈락"
+  },
+  {
+    "name": "mod1000 + mod250",
+    "divisor": null,
+    "r2": 0.8433879489756811,
+    "C1": 15.0,
+    "residual_delta": 0.0002733394756891938,
+    "C2": 25,
+    "max_total": 90.0,
+    "state": "탈락 (V1보다 낫지 않음)"
+  },
+  {
+    "name": "mod1000 + mod200",
+    "divisor": null,
+    "r2": 0.8218291258121004,
+    "C1": 15.0,
+    "residual_delta": 0.0002805348917479522,
+    "C2": 25,
+    "max_total": 90.0,
+    "state": "학습 완료: 90점, V1 대비 조건 미달"
+  }
+]

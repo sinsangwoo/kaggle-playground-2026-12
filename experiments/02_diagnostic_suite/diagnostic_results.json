@@ -1,0 +1,712 @@
+{
+  "suite_dir": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\diagnostic_suite_20261220_181547",
+  "baseline_source_dir": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e",
+  "selected_korean_font": "Malgun Gothic",
+  "exp0_integrity_checks": {
+    "all_passed": true,
+    "checks": {
+      "target_label_check": {
+        "passed": true,
+        "id_order_match": true,
+        "raw_label_match": true,
+        "int_label_match": true,
+        "no_is_0_yes_is_1_verified": true
+      },
+      "probability_direction_check": {
+        "passed": true,
+        "model_classes": [
+          0,
+          1
+        ],
+        "saved_vs_recomputed_allclose": true,
+        "mean_prob_actual_yes": 0.377451,
+        "mean_prob_actual_no": 0.134413,
+        "flipped_1_minus_p_auc": 0.168646
+      },
+      "split_integrity_check": {
+        "passed": true,
+        "train_rows": 559751,
+        "val_rows": 139938,
+        "id_overlap_count": 0,
+        "total_pos_rate": 0.177918,
+        "train_pos_rate": 0.177918,
+        "val_pos_rate": 0.177915
+      },
+      "preprocessing_leakage_check": {
+        "passed": true,
+        "max_abs_diff_scaler_mean_vs_train": 0.0,
+        "max_abs_diff_scaler_std_vs_train": 0.0,
+        "max_abs_diff_scaler_mean_vs_val": 6.547984145868213,
+        "val_scaled_max_abs_mean": 0.0041486063457398656
+      },
+      "metric_recalculation_check": {
+        "passed": true,
+        "recomputed_roc_auc": 0.8313536198166096,
+        "recorded_roc_auc": 0.8313536198166096,
+        "abs_auc_diff": 0.0,
+        "confusion_matrix_match": true,
+        "recomputed_cm": {
+          "tn": 110787,
+          "fp": 4254,
+          "fn": 17455,
+          "tp": 7442
+        }
+      }
+    }
+  },
+  "experiments_table": [
+    {
+      "experiment_id": "BASELINE",
+      "group": "기준",
+      "change": "LogReg(solver=lbfgs, C=1.0, max_iter=1000, class_weight=None, tol=1e-4), thr=0.50",
+      "roc_auc": 0.8313536198166096,
+      "delta_roc_auc_vs_base": 0.0,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.5,
+      "recall": 0.29891151544362776,
+      "precision": 0.6362859097127223,
+      "f1": 0.40674445932282133,
+      "accuracy": 0.8448670125341222,
+      "tn": 110787,
+      "fp": 4254,
+      "fn": 17455,
+      "tp": 7442,
+      "fit_sec": 4.455,
+      "n_iter": [
+        30
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "Mission 01 기준 모델"
+    },
+    {
+      "experiment_id": "EXP-1A",
+      "group": "실험1 (B-2)",
+      "change": "C=0.01 (강한 L2 정규화)",
+      "roc_auc": 0.8313545356123582,
+      "delta_roc_auc_vs_base": 9.15795748568371e-07,
+      "pr_auc": 0.5309492083328569,
+      "log_loss": 0.355546846037034,
+      "brier_score": 0.11125790824446632,
+      "threshold": 0.5,
+      "recall": 0.2982287022532835,
+      "precision": 0.636464940853763,
+      "f1": 0.40614829198916935,
+      "accuracy": 0.8448384284468836,
+      "tn": 110800,
+      "fp": 4241,
+      "fn": 17472,
+      "tp": 7425,
+      "fit_sec": 3.781,
+      "n_iter": [
+        29
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "입력 62차원 고정"
+    },
+    {
+      "experiment_id": "EXP-1B",
+      "group": "실험1 (B-2)",
+      "change": "C=0.1 (중간 L2 정규화)",
+      "roc_auc": 0.8313550191720652,
+      "delta_roc_auc_vs_base": 1.3993554556224197e-06,
+      "pr_auc": 0.5309359623390312,
+      "log_loss": 0.35554977633275886,
+      "brier_score": 0.11126107739168635,
+      "threshold": 0.5,
+      "recall": 0.29846969514399324,
+      "precision": 0.6364337101747174,
+      "f1": 0.4063653514888032,
+      "accuracy": 0.844852720490503,
+      "tn": 110796,
+      "fp": 4245,
+      "fn": 17466,
+      "tp": 7431,
+      "fit_sec": 8.288,
+      "n_iter": [
+        29
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "입력 62차원 고정"
+    },
+    {
+      "experiment_id": "EXP-1C",
+      "group": "실험1 (B-2)",
+      "change": "C=10.0 (약한 L2 정규화)",
+      "roc_auc": 0.8313538006714313,
+      "delta_roc_auc_vs_base": 1.808548216741812e-07,
+      "pr_auc": 0.5309410577714063,
+      "log_loss": 0.3555482353512557,
+      "brier_score": 0.1112595522036368,
+      "threshold": 0.5,
+      "recall": 0.29891151544362776,
+      "precision": 0.6362859097127223,
+      "f1": 0.40674445932282133,
+      "accuracy": 0.8448670125341222,
+      "tn": 110787,
+      "fp": 4254,
+      "fn": 17455,
+      "tp": 7442,
+      "fit_sec": 6.709,
+      "n_iter": [
+        30
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "입력 62차원 고정"
+    },
+    {
+      "experiment_id": "EXP-1D",
+      "group": "실험1 (B-2)",
+      "change": "C=100.0 (매우 약한 L2 정규화)",
+      "roc_auc": 0.8313538237147098,
+      "delta_roc_auc_vs_base": 2.0389810018173193e-07,
+      "pr_auc": 0.5309414226817021,
+      "log_loss": 0.3555482246515759,
+      "brier_score": 0.11125954619298714,
+      "threshold": 0.5,
+      "recall": 0.29891151544362776,
+      "precision": 0.6362859097127223,
+      "f1": 0.40674445932282133,
+      "accuracy": 0.8448670125341222,
+      "tn": 110787,
+      "fp": 4254,
+      "fn": 17455,
+      "tp": 7442,
+      "fit_sec": 5.92,
+      "n_iter": [
+        30
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "입력 62차원 고정"
+    },
+    {
+      "experiment_id": "EXP-1E",
+      "group": "실험1 (B-2)",
+      "change": "tol=1e-6 (수렴 정밀도 강화)",
+      "roc_auc": 0.8313612708833408,
+      "delta_roc_auc_vs_base": 7.65106673117355e-06,
+      "pr_auc": 0.5309636196243981,
+      "log_loss": 0.35553955464141507,
+      "brier_score": 0.11125673594011776,
+      "threshold": 0.5,
+      "recall": 0.29859019158934813,
+      "precision": 0.6369088416723784,
+      "f1": 0.4065738740463234,
+      "accuracy": 0.8449241807085995,
+      "tn": 110803,
+      "fp": 4238,
+      "fn": 17463,
+      "tp": 7434,
+      "fit_sec": 32.252,
+      "n_iter": [
+        171
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "입력 62차원 고정"
+    },
+    {
+      "experiment_id": "EXP-1F",
+      "group": "실험1 (B-2)",
+      "change": "class_weight='balanced' (클래스 불균형 가중치)",
+      "roc_auc": 0.8314505468286418,
+      "delta_roc_auc_vs_base": 9.692701203223297e-05,
+      "pr_auc": 0.5306567110219513,
+      "log_loss": 0.5097861084976298,
+      "brier_score": 0.16878813410874913,
+      "threshold": 0.5,
+      "recall": 0.7537855966582319,
+      "precision": 0.39413222446236557,
+      "f1": 0.5176175306496766,
+      "accuracy": 0.7500393031199531,
+      "tn": 86192,
+      "fp": 28849,
+      "fn": 6130,
+      "tp": 18767,
+      "fit_sec": 5.987,
+      "n_iter": [
+        28
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "입력 62차원 고정"
+    },
+    {
+      "experiment_id": "EXP-2A",
+      "group": "실험2 (B-1)",
+      "change": "Poly2(수치형 20→230개 2차·교호항) + OHE(42개) = 272차원 + LogReg(C=1.0)",
+      "roc_auc": 0.8327116537861845,
+      "delta_roc_auc_vs_base": 0.001358033969574901,
+      "pr_auc": 0.5340715939496401,
+      "log_loss": 0.35368580707698777,
+      "brier_score": 0.11069020435494957,
+      "threshold": 0.5,
+      "recall": 0.30172309916857454,
+      "precision": 0.6387755102040816,
+      "f1": 0.40985350683361976,
+      "accuracy": 0.8454101101916563,
+      "tn": 110793,
+      "fp": 4248,
+      "fn": 17385,
+      "tp": 7512,
+      "fit_sec": 26.072,
+      "n_iter": [
+        63
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "전처리 소요 28.00초"
+    },
+    {
+      "experiment_id": "EXP-2B",
+      "group": "실험2 (B-1)",
+      "change": "HistGradientBoosting(max_iter=300, lr=0.05, max_leaf_nodes=31, cat native, early_stop=False)",
+      "roc_auc": 0.8351233828621265,
+      "delta_roc_auc_vs_base": 0.003769763045516905,
+      "pr_auc": 0.5384906634979917,
+      "log_loss": 0.35166555835660673,
+      "brier_score": 0.11006771825455391,
+      "threshold": 0.5,
+      "recall": 0.31943607663573925,
+      "precision": 0.6332006369426751,
+      "f1": 0.4246469284779881,
+      "accuracy": 0.8459960839800483,
+      "tn": 110434,
+      "fp": 4607,
+      "fn": 16944,
+      "tp": 7953,
+      "fit_sec": 40.019,
+      "n_iter": [
+        300
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "비선형 분할 + 고차 상호작용 (sklearn 내장)"
+    },
+    {
+      "experiment_id": "EXP-2C",
+      "group": "실험2 (B-1)",
+      "change": "LightGBM(n_estimators=500, lr=0.05, num_leaves=31, cat native, no early stopping)",
+      "roc_auc": 0.8351423645881914,
+      "delta_roc_auc_vs_base": 0.0037887447715817535,
+      "pr_auc": 0.5386875764940456,
+      "log_loss": 0.35162380384468434,
+      "brier_score": 0.11004827548898279,
+      "threshold": 0.5,
+      "recall": 0.3218460055428365,
+      "precision": 0.6338395823445657,
+      "f1": 0.4269160073523536,
+      "accuracy": 0.8462676328088153,
+      "tn": 110412,
+      "fp": 4629,
+      "fn": 16884,
+      "tp": 8013,
+      "fit_sec": 23.86,
+      "n_iter": [
+        500
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "note": "비선형 GBDT 벤치마크 (Validation 누수 없음)"
+    }
+  ],
+  "threshold_sensitivity_baseline": [
+    {
+      "label": "0.50 (기본값)",
+      "roc_auc": 0.8313536198166096,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.5,
+      "precision": 0.6362859097127223,
+      "recall": 0.29891151544362776,
+      "f1": 0.40674445932282133,
+      "accuracy": 0.8448670125341222,
+      "tn": 110787,
+      "fp": 4254,
+      "fn": 17455,
+      "tp": 7442,
+      "mean_prob": 0.17765266967169413
+    },
+    {
+      "label": "0.30",
+      "roc_auc": 0.8313536198166096,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.3,
+      "precision": 0.5021375262662126,
+      "recall": 0.5566935775394626,
+      "f1": 0.5280100573344254,
+      "accuracy": 0.8229287255784704,
+      "tn": 101299,
+      "fp": 13742,
+      "fn": 11037,
+      "tp": 13860,
+      "mean_prob": 0.17765266967169413
+    },
+    {
+      "label": "0.25",
+      "roc_auc": 0.8313536198166096,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.25,
+      "precision": 0.4603420100385199,
+      "recall": 0.6336104751576496,
+      "f1": 0.5332544578720527,
+      "accuracy": 0.8026626077262787,
+      "tn": 96548,
+      "fp": 18493,
+      "fn": 9122,
+      "tp": 15775,
+      "mean_prob": 0.17765266967169413
+    },
+    {
+      "label": "0.1779 (실제 이탈 비율)",
+      "roc_auc": 0.8313536198166096,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.17791450499506925,
+      "precision": 0.39364594662427843,
+      "recall": 0.7559545326746194,
+      "f1": 0.5177075740279745,
+      "accuracy": 0.7494104532007032,
+      "tn": 86050,
+      "fp": 28991,
+      "fn": 6076,
+      "tp": 18821,
+      "mean_prob": 0.17765266967169413
+    },
+    {
+      "label": "0.25 (F1 최대)",
+      "roc_auc": 0.8313536198166096,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.25,
+      "precision": 0.4603420100385199,
+      "recall": 0.6336104751576496,
+      "f1": 0.5332544578720527,
+      "accuracy": 0.8026626077262787,
+      "tn": 96548,
+      "fp": 18493,
+      "fn": 9122,
+      "tp": 15775,
+      "mean_prob": 0.17765266967169413
+    }
+  ],
+  "exp3_complexity_summary": {
+    "baseline_roc_auc": 0.8313536198166096,
+    "poly2_roc_auc": 0.8327116537861845,
+    "histgb_roc_auc": 0.8351233828621265,
+    "lightgbm_roc_auc": 0.8351423645881914,
+    "delta_poly2_vs_baseline": 0.001358033969574901,
+    "delta_histgb_vs_baseline": 0.003769763045516905,
+    "delta_lgb_vs_baseline": 0.0037887447715817535,
+    "delta_histgb_vs_poly2": 0.002411729075942004,
+    "delta_lgb_vs_poly2": 0.0024307108020068524,
+    "best_model_id": "EXP-2C",
+    "best_model_roc_auc": 0.8351423645881914,
+    "best_model_delta_vs_baseline": 0.0037887447715817535,
+    "best_model_at_prior_rate_threshold": {
+      "roc_auc": 0.8351423645881914,
+      "pr_auc": 0.5386875764940456,
+      "log_loss": 0.35162380384468434,
+      "brier_score": 0.11004827548898279,
+      "threshold": 0.17791450499506925,
+      "precision": 0.39403850901012094,
+      "recall": 0.7693698035907941,
+      "f1": 0.5211606742031588,
+      "accuracy": 0.7484671783218282,
+      "tn": 85584,
+      "fp": 29457,
+      "fn": 5742,
+      "tp": 19155,
+      "mean_prob": 0.17752056939220603
+    }
+  },
+  "exp4_ablation": {
+    "numeric_only_20": {
+      "roc_auc": 0.829200742172187,
+      "pr_auc": 0.5271292508583465,
+      "log_loss": 0.35717990809408573,
+      "brier_score": 0.11179662648345091,
+      "threshold": 0.5,
+      "precision": 0.6351410357174045,
+      "recall": 0.2921235490219705,
+      "f1": 0.40018708044459117,
+      "accuracy": 0.844202432505824,
+      "tn": 110863,
+      "fp": 4178,
+      "fn": 17624,
+      "tp": 7273,
+      "mean_prob": 0.1777373440294863
+    },
+    "categorical_only_7": {
+      "roc_auc": 0.5880161189911495,
+      "pr_auc": 0.22356828602422843,
+      "log_loss": 0.4608721153998882,
+      "brier_score": 0.1441366540999462,
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.8220854950049308,
+      "tn": 115041,
+      "fp": 0,
+      "fn": 24897,
+      "tp": 0,
+      "mean_prob": 0.17773842905295337
+    },
+    "all_features_27": {
+      "roc_auc": 0.8313536198166096,
+      "pr_auc": 0.530940561625922,
+      "log_loss": 0.3555483590445316,
+      "brier_score": 0.11125961735085022,
+      "threshold": 0.5,
+      "precision": 0.6362859097127223,
+      "recall": 0.29891151544362776,
+      "f1": 0.40674445932282133,
+      "accuracy": 0.8448670125341222,
+      "tn": 110787,
+      "fp": 4254,
+      "fn": 17455,
+      "tp": 7442,
+      "mean_prob": 0.17765266967169413
+    }
+  },
+  "exp4_uncertainty": {
+    "baseline": {
+      "mid_020_060_ratio": 0.2561848818762595,
+      "mid_040_060_ratio": 0.07773442524546585,
+      "actual_yes_but_prob_lt_010_ratio": 0.10700084347511749,
+      "actual_yes_but_prob_lt_020_ratio": 0.28119853797646305,
+      "actual_no_but_prob_gt_050_ratio": 0.03697812084387305,
+      "actual_no_but_prob_gt_070_ratio": 0.009005485000999644,
+      "prob_q10_q50_q90": [
+        0.01827279263406041,
+        0.1046137255437887,
+        0.4585017220036333
+      ]
+    },
+    "best_model": {
+      "model_id": "EXP-2C",
+      "mid_020_060_ratio": 0.26414555017221913,
+      "mid_040_060_ratio": 0.09048292815389672,
+      "actual_yes_but_prob_lt_010_ratio": 0.11089689520825802,
+      "actual_yes_but_prob_lt_020_ratio": 0.26465035948106197,
+      "actual_no_but_prob_gt_050_ratio": 0.04023782825253605,
+      "actual_no_but_prob_gt_070_ratio": 0.006693265879121357,
+      "prob_q10_q50_q90": [
+        0.01318777909660286,
+        0.10061487649080834,
+        0.47997651247414597
+      ]
+    }
+  },
+  "exp4_pi_model_used": "EXP-2C (LightGBM)",
+  "exp4_top10_permutation_importance": [
+    {
+      "column": "burnout_score",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.05871465350826951,
+      "importance_std": 0.0006378299023900548
+    },
+    {
+      "column": "engagement_score",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.043232626058667255,
+      "importance_std": 0.0011798297188437136
+    },
+    {
+      "column": "manager_support_score",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.010863438590789753,
+      "importance_std": 0.00015864955663165125
+    },
+    {
+      "column": "years_since_promotion",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.006443452300728107,
+      "importance_std": 8.4197480222209e-05
+    },
+    {
+      "column": "perceived_ai_job_risk",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.006112071102820453,
+      "importance_std": 0.00010525327221364613
+    },
+    {
+      "column": "salary_hike_pct",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.006035589530556089,
+      "importance_std": 0.00020586889214652655
+    },
+    {
+      "column": "overtime_hours_per_week",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.005614370620149874,
+      "importance_std": 0.00014166420130344015
+    },
+    {
+      "column": "work_mode",
+      "type": "categorical",
+      "importance_mean_auc_drop": 0.002256130385533998,
+      "importance_std": 0.00015103789931779376
+    },
+    {
+      "column": "work_life_balance_score",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.0020978061873564067,
+      "importance_std": 0.00010518076976787922
+    },
+    {
+      "column": "job_role",
+      "type": "categorical",
+      "importance_mean_auc_drop": 0.001930687603418968,
+      "importance_std": 0.00013839057732558752
+    }
+  ],
+  "exp4_bottom10_permutation_importance": [
+    {
+      "column": "performance_rating",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.00028556010420225747,
+      "importance_std": 2.9829313083087388e-05
+    },
+    {
+      "column": "commute_minutes",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.00027615006721481983,
+      "importance_std": 8.077231498595666e-05
+    },
+    {
+      "column": "training_hours",
+      "type": "numeric",
+      "importance_mean_auc_drop": 0.00013925099728044157,
+      "importance_std": 1.4455057703605736e-05
+    },
+    {
+      "column": "department",
+      "type": "categorical",
+      "importance_mean_auc_drop": 1.5237309694475046e-05,
+      "importance_std": 2.8459481446899825e-07
+    },
+    {
+      "column": "stock_option_level",
+      "type": "numeric",
+      "importance_mean_auc_drop": 1.3228703921619456e-05,
+      "importance_std": 3.3202399148147665e-05
+    },
+    {
+      "column": "uses_ai_tools_at_work",
+      "type": "bool",
+      "importance_mean_auc_drop": 8.600612736405408e-06,
+      "importance_std": 1.0546294370512048e-05
+    },
+    {
+      "column": "marital_status",
+      "type": "categorical",
+      "importance_mean_auc_drop": 2.389401768480385e-06,
+      "importance_std": 1.3040816782740788e-05
+    },
+    {
+      "column": "gender",
+      "type": "categorical",
+      "importance_mean_auc_drop": -9.706108201464522e-06,
+      "importance_std": 3.1921229179350773e-06
+    },
+    {
+      "column": "business_travel_days_per_year",
+      "type": "numeric",
+      "importance_mean_auc_drop": -1.2306158121607366e-05,
+      "importance_std": 2.546089173508404e-05
+    },
+    {
+      "column": "education_level",
+      "type": "categorical",
+      "importance_mean_auc_drop": -1.8051382791576625e-05,
+      "importance_std": 3.069363063704398e-05
+    }
+  ],
+  "exp4_top10_univariate": [
+    {
+      "column": "burnout_score",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.7785078825771715,
+      "signed_detail": "AUC=0.7785, r=+0.3775"
+    },
+    {
+      "column": "engagement_score",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.7784101196629098,
+      "signed_detail": "AUC=0.2216, r=-0.3789"
+    },
+    {
+      "column": "manager_support_score",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.7140931852772061,
+      "signed_detail": "AUC=0.2859, r=-0.2911"
+    },
+    {
+      "column": "work_life_balance_score",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.680400030706585,
+      "signed_detail": "AUC=0.3196, r=-0.2492"
+    },
+    {
+      "column": "overtime_hours_per_week",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.6647360990503496,
+      "signed_detail": "AUC=0.6647, r=+0.2411"
+    },
+    {
+      "column": "performance_rating",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.6248351388111398,
+      "signed_detail": "AUC=0.3752, r=-0.1900"
+    },
+    {
+      "column": "salary_hike_pct",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.6222735202067551,
+      "signed_detail": "AUC=0.3777, r=-0.1680"
+    },
+    {
+      "column": "years_since_promotion",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.5864994402231859,
+      "signed_detail": "AUC=0.5865, r=+0.1221"
+    },
+    {
+      "column": "perceived_ai_job_risk",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.5787230692817588,
+      "signed_detail": "AUC=0.5787, r=+0.1061"
+    },
+    {
+      "column": "commute_minutes",
+      "type": "numeric",
+      "metric_name": "단변량 ROC-AUC 강도",
+      "strength": 0.5727030298974852,
+      "signed_detail": "AUC=0.5727, r=+0.1018"
+    }
+  ]
+}

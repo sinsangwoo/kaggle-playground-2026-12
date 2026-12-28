@@ -1,0 +1,19 @@
+{
+  "state": "training",
+  "updated_at": "2026-12-22 07:30:38",
+  "fold": "1/5",
+  "current_iteration": 1,
+  "total_iterations": 4000,
+  "progress_pct": 0.03,
+  "fold_elapsed": "00:00:01",
+  "fold_remaining_estimate": "01:04:25",
+  "run_remaining_estimate": "05:22:11",
+  "iteration_time_ms": 966.6,
+  "train_auc": 0.7981094864482505,
+  "valid_auc": 0.7985487302722901,
+  "train_loss": 0.6318631229550956,
+  "valid_loss": 0.631793854526396,
+  "best_valid_auc": 0.7985487302722901,
+  "best_iteration": 1,
+  "iterations_since_best": 0
+}

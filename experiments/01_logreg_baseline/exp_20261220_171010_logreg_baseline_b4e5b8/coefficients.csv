@@ -1,0 +1,63 @@
+﻿abs_rank,original_column,feature_group,category_value,reference_category,sklearn_feature_name,coefficient,abs_coefficient,odds_ratio_exp_coef,direction,interpretation_unit
+1,burnout_score,numeric,,,numeric__burnout_score,0.6040543046286947,0.6040543046286947,1.829521220770869,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+2,engagement_score,numeric,,,numeric__engagement_score,-0.523980964266338,0.523980964266338,0.592158487671452,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+3,job_role,categorical,Support Team Lead,Account Executive,categorical__job_role_Support Team Lead,-0.39627179218482483,0.39627179218482483,0.6728238028326801,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+4,job_role,categorical,Customer Success Manager,Account Executive,categorical__job_role_Customer Success Manager,-0.3576975148662643,0.3576975148662643,0.6992845662039691,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+5,job_role,categorical,Support Specialist,Account Executive,categorical__job_role_Support Specialist,-0.33938253728474493,0.33938253728474493,0.7122099501115212,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+6,department,categorical,Sales,Customer Support,categorical__department_Sales,-0.2897500120684071,0.2897500120684071,0.7484506478230379,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+7,manager_support_score,numeric,,,numeric__manager_support_score,-0.28762596949358765,0.28762596949358765,0.7500420783989953,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+8,work_mode,categorical,Onsite,Hybrid,categorical__work_mode_Onsite,0.25742876744378507,0.25742876744378507,1.2935996612877336,양(+) — 이탈 확률 증가 방향,기준 범주('Hybrid') 대비 로그오즈 변화
+9,perceived_ai_job_risk,numeric,,,numeric__perceived_ai_job_risk,0.2235575293261566,0.2235575293261566,1.2505175796408372,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+10,years_since_promotion,numeric,,,numeric__years_since_promotion,0.20699024947846995,0.20699024947846995,1.2299705788676736,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+11,salary_hike_pct,numeric,,,numeric__salary_hike_pct,-0.1922981670804961,0.1922981670804961,0.825060825834924,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+12,department,categorical,Marketing,Customer Support,categorical__department_Marketing,-0.15970640961947424,0.15970640961947424,0.8523940069144706,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+13,department,categorical,Operations,Customer Support,categorical__department_Operations,-0.15379462921696882,0.15379462921696882,0.8574480977175699,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+14,department,categorical,Finance,Customer Support,categorical__department_Finance,-0.13862380678052919,0.13862380678052919,0.8705554639275911,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+15,department,categorical,Human Resources,Customer Support,categorical__department_Human Resources,-0.1312037138888174,0.1312037138888174,0.8770390911476298,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+16,overtime_hours_per_week,numeric,,,numeric__overtime_hours_per_week,0.1300527781636428,0.1300527781636428,1.1388884901815488,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+17,work_mode,categorical,Remote,Hybrid,categorical__work_mode_Remote,-0.11355087810241066,0.11355087810241066,0.8926587784710567,음(-) — 이탈 확률 감소 방향,기준 범주('Hybrid') 대비 로그오즈 변화
+18,num_prior_companies,numeric,,,numeric__num_prior_companies,0.10240610348853499,0.10240610348853499,1.1078332753461755,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+19,education_level,categorical,PhD,Bachelors,categorical__education_level_PhD,0.10086393796262093,0.10086393796262093,1.106126129749358,양(+) — 이탈 확률 증가 방향,기준 범주('Bachelors') 대비 로그오즈 변화
+20,job_role,categorical,Financial Analyst,Account Executive,categorical__job_role_Financial Analyst,-0.08937154029045563,0.08937154029045563,0.9145057347201467,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+21,gender,categorical,Prefer not to say,Female,categorical__gender_Prefer not to say,-0.08492536302971124,0.08492536302971124,0.9185808419339695,음(-) — 이탈 확률 감소 방향,기준 범주('Female') 대비 로그오즈 변화
+22,last_review_score,numeric,,,numeric__last_review_score,-0.08088106353694649,0.08088106353694649,0.922303380423399,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+23,work_life_balance_score,numeric,,,numeric__work_life_balance_score,-0.07080802071329255,0.07080802071329255,0.9316407306833379,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+24,job_role,categorical,Recruiter,Account Executive,categorical__job_role_Recruiter,-0.0667236577840978,0.0667236577840978,0.9354536709624047,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+25,job_role,categorical,Growth Manager,Account Executive,categorical__job_role_Growth Manager,-0.06639683413041161,0.06639683413041161,0.9357594493140802,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+26,job_role,categorical,Operations Analyst,Account Executive,categorical__job_role_Operations Analyst,-0.06321398684251973,0.06321398684251973,0.9387425736356446,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+27,total_working_years,numeric,,,numeric__total_working_years,-0.06065944605336347,0.06065944605336347,0.9411436954065205,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+28,job_role,categorical,Content Strategist,Account Executive,categorical__job_role_Content Strategist,-0.059175978482987626,0.059175978482987626,0.9425408876461777,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+29,job_role,categorical,Operations Manager,Account Executive,categorical__job_role_Operations Manager,-0.0569080590078814,0.0569080590078814,0.9446809202749284,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+30,job_role,categorical,HR Manager,Account Executive,categorical__job_role_HR Manager,-0.04936342709091,0.04936342709091,0.9518351441545871,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+31,education_level,categorical,High School,Bachelors,categorical__education_level_High School,-0.04862510994938606,0.04862510994938606,0.9525381598497554,음(-) — 이탈 확률 감소 방향,기준 범주('Bachelors') 대비 로그오즈 변화
+32,job_level,numeric,,,numeric__job_level,-0.048090947099864036,0.048090947099864036,0.9530471062655316,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+33,years_at_company,numeric,,,numeric__years_at_company,-0.04517215418569725,0.04517215418569725,0.9558329170307525,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+34,age,numeric,,,numeric__age,0.04096991810027762,0.04096991810027762,1.041820765126307,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+35,job_role,categorical,Sales Development Rep,Account Executive,categorical__job_role_Sales Development Rep,-0.040582442363048164,0.040582442363048164,0.9602299976180316,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+36,job_role,categorical,Product Researcher,Account Executive,categorical__job_role_Product Researcher,0.03977401836652339,0.03977401836652339,1.0405755966474,양(+) — 이탈 확률 증가 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+37,job_role,categorical,Marketing Specialist,Account Executive,categorical__job_role_Marketing Specialist,-0.03628892956813584,0.03628892956813584,0.9643616206400712,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+38,job_role,categorical,Accountant,Account Executive,categorical__job_role_Accountant,-0.03400588949964536,0.03400588949964536,0.9665658120317362,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+39,job_role,categorical,Research Scientist,Account Executive,categorical__job_role_Research Scientist,-0.03242343035329714,0.03242343035329714,0.9680965738060772,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+40,job_role,categorical,Program Manager,Account Executive,categorical__job_role_Program Manager,-0.032407066870071125,0.032407066870071125,0.968112415367735,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+41,training_hours,numeric,,,numeric__training_hours,0.03146439121364644,0.03146439121364644,1.0319646279334194,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+42,department,categorical,Engineering,Customer Support,categorical__department_Engineering,-0.03054777862238885,0.03054777862238885,0.9699140898010883,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+43,stock_option_level,numeric,,,numeric__stock_option_level,0.029561650900248905,0.029561650900248905,1.0300029341226449,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+44,education_level,categorical,Masters,Bachelors,categorical__education_level_Masters,0.028908135544729978,0.028908135544729978,1.029330031289082,양(+) — 이탈 확률 증가 방향,기준 범주('Bachelors') 대비 로그오즈 변화
+45,performance_rating,numeric,,,numeric__performance_rating,-0.02598867699328481,0.02598867699328481,0.9743461220739721,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+46,uses_ai_tools_at_work,bool_as_categorical,True,False,categorical__uses_ai_tools_at_work_True,0.02536013073814086,0.02536013073814086,1.0256844345122784,양(+) — 이탈 확률 증가 방향,기준 범주('False') 대비 로그오즈 변화
+47,job_role,categorical,Sales Manager,Account Executive,categorical__job_role_Sales Manager,-0.022525696875193704,0.022525696875193704,0.9777261123646399,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+48,monthly_income,numeric,,,numeric__monthly_income,-0.022379192239292793,0.022379192239292793,0.9778693642660203,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화
+49,job_role,categorical,Software Engineer,Account Executive,categorical__job_role_Software Engineer,-0.019884804951958265,0.019884804951958265,0.9803115938438358,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+50,business_travel_days_per_year,numeric,,,numeric__business_travel_days_per_year,0.01943787946672754,0.01943787946672754,1.0196280250566094,양(+) — 이탈 확률 증가 방향,표준편차 1 증가당 로그오즈 변화
+51,marital_status,categorical,Married,Divorced,categorical__marital_status_Married,0.015893188349141833,0.015893188349141833,1.0160201568198841,양(+) — 이탈 확률 증가 방향,기준 범주('Divorced') 대비 로그오즈 변화
+52,job_role,categorical,Finance Manager,Account Executive,categorical__job_role_Finance Manager,-0.01557981825750279,0.01557981825750279,0.9845409192748003,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+53,job_role,categorical,HR Business Partner,Account Executive,categorical__job_role_HR Business Partner,-0.015305247071732971,0.015305247071732971,0.9848112829577844,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+54,job_role,categorical,QA Engineer,Account Executive,categorical__job_role_QA Engineer,-0.01317341110664484,0.01317341110664484,0.986912978508731,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+55,job_role,categorical,R&D Manager,Account Executive,categorical__job_role_R&D Manager,-0.012235383296778314,0.012235383296778314,0.9878391646547592,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+56,marital_status,categorical,Single,Divorced,categorical__marital_status_Single,-0.008847591107001023,0.008847591107001023,0.9911914336506907,음(-) — 이탈 확률 감소 방향,기준 범주('Divorced') 대비 로그오즈 변화
+57,gender,categorical,Male,Female,categorical__gender_Male,0.008402450771129612,0.008402450771129612,1.0084378504391367,양(+) — 이탈 확률 증가 방향,기준 범주('Female') 대비 로그오즈 변화
+58,gender,categorical,Non-binary,Female,categorical__gender_Non-binary,0.005517785221160384,0.005517785221160384,1.0055330362357386,양(+) — 이탈 확률 증가 방향,기준 범주('Female') 대비 로그오즈 변화
+59,department,categorical,Research & Development,Customer Support,categorical__department_Research & Development,-0.005062048311836842,0.005062048311836842,0.9949507422634477,음(-) — 이탈 확률 감소 방향,기준 범주('Customer Support') 대비 로그오즈 변화
+60,job_role,categorical,Engineering Manager,Account Executive,categorical__job_role_Engineering Manager,0.004941093538082816,0.004941093538082816,1.0049533208712629,양(+) — 이탈 확률 증가 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+61,job_role,categorical,Data Engineer,Account Executive,categorical__job_role_Data Engineer,-0.003236220463819629,0.003236220463819629,0.9967690104533038,음(-) — 이탈 확률 감소 방향,기준 범주('Account Executive') 대비 로그오즈 변화
+62,commute_minutes,numeric,,,numeric__commute_minutes,-0.001608186386658975,0.001608186386658975,0.9983931060521478,음(-) — 이탈 확률 감소 방향,표준편차 1 증가당 로그오즈 변화

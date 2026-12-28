@@ -1,0 +1,232 @@
+{
+  "experiment_id": "exp_20261221_002634_catboost",
+  "model_key": "catboost",
+  "model_name": "CatBoostClassifier",
+  "timestamp": "2026-12-21T00:30:34",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "split_config": {
+    "val_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "preprocessing": {
+    "numeric": "원본 수치형 20개 유지",
+    "categorical": "범주형 6개 + bool(uses_ai_tools_at_work) 1개를 문자열(str)로 변환하여 cat_features로 전달 (CatBoost 고유 Ordered Target Statistics 및 범주 조합 기능 유지)",
+    "final_input_columns": 27
+  },
+  "hyperparameters": {
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "loss_function": "Logloss",
+    "eval_metric": "AUC",
+    "use_best_model": false,
+    "random_seed": 42,
+    "thread_count": -1,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "hyperparameters_all_resolved": {
+    "nan_mode": "Min",
+    "eval_metric": "AUC",
+    "combinations_ctr": [
+      "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+      "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+    ],
+    "iterations": 500,
+    "sampling_frequency": "PerTree",
+    "fold_permutation_block": 0,
+    "leaf_estimation_method": "Newton",
+    "random_score_type": "NormalWithModelSizeDecrease",
+    "counter_calc_method": "SkipTest",
+    "grow_policy": "SymmetricTree",
+    "penalties_coefficient": 1,
+    "boosting_type": "Plain",
+    "model_shrink_mode": "Constant",
+    "feature_border_type": "GreedyLogSum",
+    "ctr_leaf_count_limit": 18446744073709551615,
+    "bayesian_matrix_reg": 0.10000000149011612,
+    "one_hot_max_size": 2,
+    "eval_fraction": 0,
+    "force_unit_auto_pair_weights": false,
+    "l2_leaf_reg": 3,
+    "random_strength": 1,
+    "rsm": 1,
+    "boost_from_average": false,
+    "max_ctr_complexity": 4,
+    "model_size_reg": 0.5,
+    "simple_ctr": [
+      "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+      "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+    ],
+    "pool_metainfo_options": {
+      "tags": {}
+    },
+    "subsample": 0.800000011920929,
+    "use_best_model": false,
+    "class_names": [
+      0,
+      1
+    ],
+    "random_seed": 42,
+    "depth": 6,
+    "ctr_target_border_count": 1,
+    "posterior_sampling": false,
+    "has_time": false,
+    "store_all_simple_ctr": false,
+    "border_count": 254,
+    "classes_count": 0,
+    "auto_class_weights": "None",
+    "sparse_features_conflict_fraction": 0,
+    "leaf_estimation_backtracking": "AnyImprovement",
+    "best_model_min_trees": 1,
+    "model_shrink_rate": 0,
+    "min_data_in_leaf": 1,
+    "loss_function": "Logloss",
+    "learning_rate": 0.05000000074505806,
+    "score_function": "Cosine",
+    "task_type": "CPU",
+    "leaf_estimation_iterations": 10,
+    "bootstrap_type": "MVS",
+    "max_leaves": 64,
+    "permutation_count": 4
+  },
+  "timings": {
+    "preprocessing_sec": 2.0522,
+    "fit_sec": 180.2609,
+    "train_predict_sec": 0.2206,
+    "val_predict_sec": 0.0572,
+    "test_predict_sec": 0.1245,
+    "curve_eval_sec": 6.9371
+  },
+  "model_size_mb": 0.572,
+  "train_metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.8383735444446602,
+    "pr_auc": 0.5549435017699055,
+    "log_loss": 0.34800561187817963,
+    "brier_score": 0.10865816902213138,
+    "threshold": 0.5,
+    "accuracy": 0.8484790558659118,
+    "precision": 0.6524871001031992,
+    "recall": 0.3174314690229943,
+    "f1": 0.42708727370980815,
+    "tn": 443324,
+    "fp": 16837,
+    "fn": 67977,
+    "tp": 31613,
+    "pred_prob_stats": {
+      "mean": 0.1778939883994101,
+      "std": 0.18981755897497093,
+      "min": 0.0010046582029059215,
+      "q01": 0.00413557233937961,
+      "q05": 0.008217788092851685,
+      "q25": 0.03424841761923498,
+      "median": 0.10303522934337644,
+      "q75": 0.2620356081950464,
+      "q95": 0.595513690316609,
+      "q99": 0.7769197331666255,
+      "max": 0.9719697146509707
+    },
+    "pred_prob_by_class": {
+      "no_mean": 0.13310769396633204,
+      "no_std": 0.14731375963459606,
+      "no_median": 0.07594920479348334,
+      "yes_mean": 0.38483149249238746,
+      "yes_std": 0.22394018294614712,
+      "yes_median": 0.3664798366465285,
+      "mean_separation": 0.2517237985260554
+    }
+  },
+  "val_metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.8356306076671354,
+    "pr_auc": 0.5403306097139838,
+    "log_loss": 0.3511070949449211,
+    "brier_score": 0.10988402497978372,
+    "threshold": 0.5,
+    "accuracy": 0.8465391816375823,
+    "precision": 0.6416859887379928,
+    "recall": 0.31124231835160865,
+    "f1": 0.4191707462202148,
+    "tn": 110714,
+    "fp": 4327,
+    "fn": 17148,
+    "tp": 7749,
+    "pred_prob_stats": {
+      "mean": 0.1775411408056847,
+      "std": 0.1896476546511486,
+      "min": 0.0009487017801473942,
+      "q01": 0.004129486835338849,
+      "q05": 0.008270819087089121,
+      "q25": 0.03437314736685936,
+      "median": 0.10238853711985435,
+      "q75": 0.2609621598915912,
+      "q95": 0.5971628854178417,
+      "q99": 0.7767299469533829,
+      "max": 0.9787274650588217
+    },
+    "pred_prob_by_class": {
+      "no_mean": 0.133541288185301,
+      "no_std": 0.148727769623763,
+      "no_median": 0.07548524403291676,
+      "yes_mean": 0.3808502561730607,
+      "yes_std": 0.22285706528843405,
+      "yes_median": 0.36201893908595995,
+      "mean_separation": 0.24730896798775967
+    }
+  },
+  "overfitting_gap": {
+    "roc_auc_train_minus_val": 0.002742936777524796,
+    "log_loss_val_minus_train": 0.0031014830667414617,
+    "f1_train_minus_val": 0.007916527489593372,
+    "accuracy_train_minus_val": 0.001939874228329419
+  },
+  "training_observability": {
+    "stopping_condition": "iterations=500 도달",
+    "early_stopping_enabled": false,
+    "use_best_model": false,
+    "early_stopping_note": "Validation 누수를 방지하기 위해 fit()에 eval_set을 전달하지 않았으며, 학습 완료 후 staged_predict_proba로 Train/Val 곡선을 사후 관측함.",
+    "n_trees_built": 500,
+    "curve_eval_period": 25,
+    "curve_eval_sec": 6.9371,
+    "observed_best_val_auc_step": 500,
+    "observed_best_val_auc": 0.8356306076671354,
+    "observed_best_val_auc_train_auc": 0.8383735444446602,
+    "final_val_minus_best_val_auc": 0.0,
+    "observed_best_val_logloss_step": 500,
+    "observed_best_val_logloss": 0.3511070949449211,
+    "auto_cat_feature_params": {
+      "one_hot_max_size": 2,
+      "max_ctr_complexity": 4,
+      "grow_policy": "SymmetricTree",
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "boosting_type": "Plain",
+      "border_count": 254
+    },
+    "observable_items": [
+      "주기별(25 step) train/val ROC-AUC 및 Logloss",
+      "PredictionValuesChange 중요도",
+      "자동 설정된 CTR/OHE 내부 파라미터",
+      "총 트리 수",
+      "warnings"
+    ],
+    "not_observable_items": [
+      "fit() 도중 매 반복의 실시간 CTR 조합 생성 로그",
+      "단일 조합별 target statistic 기여도 직접 출력"
+    ]
+  },
+  "warnings": []
+}

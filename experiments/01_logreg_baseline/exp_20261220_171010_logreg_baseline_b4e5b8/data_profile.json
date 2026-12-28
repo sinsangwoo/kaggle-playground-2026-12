@@ -1,0 +1,746 @@
+{
+  "file_name": "train.csv",
+  "file_path": "C:\\Github_public\\kaggle-playground\\2026-12\\train.csv",
+  "file_size_bytes": 101124632,
+  "n_rows": 699689,
+  "n_cols": 29,
+  "memory_usage_mb": 187.08,
+  "missing_total": 0,
+  "duplicate_rows_full": 0,
+  "duplicate_rows_excl_id": 0,
+  "numeric_inf_counts": {},
+  "target_dtype": "str",
+  "target_distribution": [
+    {
+      "class_value": "No",
+      "count": 575202,
+      "ratio": 0.822082,
+      "ratio_pct": 82.2082
+    },
+    {
+      "class_value": "Yes",
+      "count": 124487,
+      "ratio": 0.177918,
+      "ratio_pct": 17.7918
+    }
+  ],
+  "column_profiles": [
+    {
+      "column": "id",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 699689
+    },
+    {
+      "column": "age",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 44
+    },
+    {
+      "column": "job_level",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 5
+    },
+    {
+      "column": "monthly_income",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 5446
+    },
+    {
+      "column": "stock_option_level",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 4
+    },
+    {
+      "column": "salary_hike_pct",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 218
+    },
+    {
+      "column": "years_at_company",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 182
+    },
+    {
+      "column": "total_working_years",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 285
+    },
+    {
+      "column": "years_since_promotion",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 112
+    },
+    {
+      "column": "num_prior_companies",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 9
+    },
+    {
+      "column": "commute_minutes",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 72
+    },
+    {
+      "column": "overtime_hours_per_week",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 320
+    },
+    {
+      "column": "business_travel_days_per_year",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 39
+    },
+    {
+      "column": "training_hours",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 50
+    },
+    {
+      "column": "manager_support_score",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 91
+    },
+    {
+      "column": "burnout_score",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 91
+    },
+    {
+      "column": "engagement_score",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 91
+    },
+    {
+      "column": "work_life_balance_score",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 90
+    },
+    {
+      "column": "performance_rating",
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 4
+    },
+    {
+      "column": "last_review_score",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 65
+    },
+    {
+      "column": "perceived_ai_job_risk",
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 91
+    },
+    {
+      "column": "gender",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 4
+    },
+    {
+      "column": "marital_status",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 3
+    },
+    {
+      "column": "education_level",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 4
+    },
+    {
+      "column": "department",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 8
+    },
+    {
+      "column": "job_role",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 25
+    },
+    {
+      "column": "work_mode",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 3
+    },
+    {
+      "column": "uses_ai_tools_at_work",
+      "dtype": "bool",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 2
+    },
+    {
+      "column": "attrition",
+      "dtype": "str",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "nunique": 2
+    }
+  ],
+  "numeric_summary": {
+    "age": {
+      "count": 699689,
+      "mean": 35.445314,
+      "std": 7.545692,
+      "min": 21.0,
+      "q25": 30.0,
+      "median": 35.0,
+      "q75": 41.0,
+      "max": 64.0
+    },
+    "job_level": {
+      "count": 699689,
+      "mean": 2.832075,
+      "std": 1.070936,
+      "min": 1.0,
+      "q25": 2.0,
+      "median": 3.0,
+      "q75": 4.0,
+      "max": 5.0
+    },
+    "monthly_income": {
+      "count": 699689,
+      "mean": 6798.912019,
+      "std": 2230.341837,
+      "min": 1500.0,
+      "q25": 5199.0,
+      "median": 6405.0,
+      "q75": 8102.0,
+      "max": 21073.0
+    },
+    "stock_option_level": {
+      "count": 699689,
+      "mean": 0.873751,
+      "std": 0.851126,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 1.0,
+      "max": 3.0
+    },
+    "salary_hike_pct": {
+      "count": 699689,
+      "mean": 11.786709,
+      "std": 2.77536,
+      "min": 0.0,
+      "q25": 9.9,
+      "median": 11.8,
+      "q75": 13.6,
+      "max": 22.6
+    },
+    "years_at_company": {
+      "count": 699689,
+      "mean": 6.761477,
+      "std": 3.159606,
+      "min": 0.0,
+      "q25": 4.9,
+      "median": 7.0,
+      "q75": 9.0,
+      "max": 18.1
+    },
+    "total_working_years": {
+      "count": 699689,
+      "mean": 11.522156,
+      "std": 4.589344,
+      "min": 0.0,
+      "q25": 9.0,
+      "median": 11.9,
+      "q75": 14.7,
+      "max": 30.4
+    },
+    "years_since_promotion": {
+      "count": 699689,
+      "mean": 1.667218,
+      "std": 1.287788,
+      "min": 0.0,
+      "q25": 0.7,
+      "median": 1.4,
+      "q75": 2.4,
+      "max": 11.1
+    },
+    "num_prior_companies": {
+      "count": 699689,
+      "mean": 1.662074,
+      "std": 1.125823,
+      "min": 0.0,
+      "q25": 1.0,
+      "median": 2.0,
+      "q75": 2.0,
+      "max": 8.0
+    },
+    "commute_minutes": {
+      "count": 699689,
+      "mean": 31.515883,
+      "std": 17.165094,
+      "min": 0.0,
+      "q25": 21.0,
+      "median": 35.0,
+      "q75": 44.0,
+      "max": 71.0
+    },
+    "overtime_hours_per_week": {
+      "count": 699689,
+      "mean": 6.095524,
+      "std": 3.549556,
+      "min": 0.0,
+      "q25": 3.5,
+      "median": 5.4,
+      "q75": 8.0,
+      "max": 34.8
+    },
+    "business_travel_days_per_year": {
+      "count": 699689,
+      "mean": 10.519294,
+      "std": 7.705953,
+      "min": 0.0,
+      "q25": 5.0,
+      "median": 7.0,
+      "q75": 18.0,
+      "max": 38.0
+    },
+    "training_hours": {
+      "count": 699689,
+      "mean": 22.602929,
+      "std": 9.387547,
+      "min": 0.0,
+      "q25": 16.0,
+      "median": 23.0,
+      "q75": 29.0,
+      "max": 49.0
+    },
+    "manager_support_score": {
+      "count": 699689,
+      "mean": 6.709935,
+      "std": 1.608524,
+      "min": 1.0,
+      "q25": 5.6,
+      "median": 6.8,
+      "q75": 7.8,
+      "max": 10.0
+    },
+    "burnout_score": {
+      "count": 699689,
+      "mean": 3.867667,
+      "std": 1.359113,
+      "min": 1.0,
+      "q25": 2.9,
+      "median": 3.9,
+      "q75": 4.7,
+      "max": 10.0
+    },
+    "engagement_score": {
+      "count": 699689,
+      "mean": 6.586538,
+      "std": 1.295772,
+      "min": 1.0,
+      "q25": 5.7,
+      "median": 6.6,
+      "q75": 7.5,
+      "max": 10.0
+    },
+    "work_life_balance_score": {
+      "count": 699689,
+      "mean": 6.275053,
+      "std": 1.039625,
+      "min": 1.0,
+      "q25": 5.6,
+      "median": 6.3,
+      "q75": 6.9,
+      "max": 9.9
+    },
+    "performance_rating": {
+      "count": 699689,
+      "mean": 3.61779,
+      "std": 0.558334,
+      "min": 2.0,
+      "q25": 3.0,
+      "median": 4.0,
+      "q75": 4.0,
+      "max": 5.0
+    },
+    "last_review_score": {
+      "count": 699689,
+      "mean": 8.432842,
+      "std": 0.969405,
+      "min": 2.9,
+      "q25": 7.8,
+      "median": 8.5,
+      "q75": 9.1,
+      "max": 10.0
+    },
+    "perceived_ai_job_risk": {
+      "count": 699689,
+      "mean": 4.909988,
+      "std": 1.670633,
+      "min": 1.0,
+      "q25": 3.8,
+      "median": 4.9,
+      "q75": 6.1,
+      "max": 10.0
+    }
+  },
+  "categorical_summary": {
+    "gender": {
+      "dtype": "str",
+      "is_bool": false,
+      "nunique": 4,
+      "values": [
+        {
+          "value": "Male",
+          "count": 370701,
+          "ratio": 0.529808
+        },
+        {
+          "value": "Female",
+          "count": 322699,
+          "ratio": 0.461203
+        },
+        {
+          "value": "Non-binary",
+          "count": 3215,
+          "ratio": 0.004595
+        },
+        {
+          "value": "Prefer not to say",
+          "count": 3074,
+          "ratio": 0.004393
+        }
+      ]
+    },
+    "marital_status": {
+      "dtype": "str",
+      "is_bool": false,
+      "nunique": 3,
+      "values": [
+        {
+          "value": "Married",
+          "count": 371193,
+          "ratio": 0.530511
+        },
+        {
+          "value": "Single",
+          "count": 293395,
+          "ratio": 0.419322
+        },
+        {
+          "value": "Divorced",
+          "count": 35101,
+          "ratio": 0.050167
+        }
+      ]
+    },
+    "education_level": {
+      "dtype": "str",
+      "is_bool": false,
+      "nunique": 4,
+      "values": [
+        {
+          "value": "Bachelors",
+          "count": 411363,
+          "ratio": 0.587923
+        },
+        {
+          "value": "Masters",
+          "count": 222235,
+          "ratio": 0.31762
+        },
+        {
+          "value": "High School",
+          "count": 38843,
+          "ratio": 0.055515
+        },
+        {
+          "value": "PhD",
+          "count": 27248,
+          "ratio": 0.038943
+        }
+      ]
+    },
+    "department": {
+      "dtype": "str",
+      "is_bool": false,
+      "nunique": 8,
+      "values": [
+        {
+          "value": "Engineering",
+          "count": 227118,
+          "ratio": 0.324599
+        },
+        {
+          "value": "Sales",
+          "count": 116288,
+          "ratio": 0.1662
+        },
+        {
+          "value": "Customer Support",
+          "count": 105227,
+          "ratio": 0.150391
+        },
+        {
+          "value": "Operations",
+          "count": 85939,
+          "ratio": 0.122825
+        },
+        {
+          "value": "Marketing",
+          "count": 53289,
+          "ratio": 0.076161
+        },
+        {
+          "value": "Finance",
+          "count": 46283,
+          "ratio": 0.066148
+        },
+        {
+          "value": "Research & Development",
+          "count": 43357,
+          "ratio": 0.061966
+        },
+        {
+          "value": "Human Resources",
+          "count": 22188,
+          "ratio": 0.031711
+        }
+      ]
+    },
+    "job_role": {
+      "dtype": "str",
+      "is_bool": false,
+      "nunique": 25,
+      "values": [
+        {
+          "value": "Software Engineer",
+          "count": 60258,
+          "ratio": 0.086121
+        },
+        {
+          "value": "QA Engineer",
+          "count": 58000,
+          "ratio": 0.082894
+        },
+        {
+          "value": "Engineering Manager",
+          "count": 57141,
+          "ratio": 0.081666
+        },
+        {
+          "value": "Data Engineer",
+          "count": 51700,
+          "ratio": 0.07389
+        },
+        {
+          "value": "Sales Manager",
+          "count": 42265,
+          "ratio": 0.060405
+        },
+        {
+          "value": "Account Executive",
+          "count": 40401,
+          "ratio": 0.057741
+        },
+        {
+          "value": "Support Team Lead",
+          "count": 38988,
+          "ratio": 0.055722
+        },
+        {
+          "value": "Support Specialist",
+          "count": 37306,
+          "ratio": 0.053318
+        },
+        {
+          "value": "Sales Development Rep",
+          "count": 33620,
+          "ratio": 0.04805
+        },
+        {
+          "value": "Operations Analyst",
+          "count": 32023,
+          "ratio": 0.045767
+        },
+        {
+          "value": "Operations Manager",
+          "count": 29267,
+          "ratio": 0.041829
+        },
+        {
+          "value": "Customer Success Manager",
+          "count": 28932,
+          "ratio": 0.04135
+        },
+        {
+          "value": "Program Manager",
+          "count": 24661,
+          "ratio": 0.035246
+        },
+        {
+          "value": "Growth Manager",
+          "count": 23309,
+          "ratio": 0.033313
+        },
+        {
+          "value": "Accountant",
+          "count": 16934,
+          "ratio": 0.024202
+        },
+        {
+          "value": "Product Researcher",
+          "count": 15746,
+          "ratio": 0.022504
+        },
+        {
+          "value": "Research Scientist",
+          "count": 15487,
+          "ratio": 0.022134
+        },
+        {
+          "value": "Financial Analyst",
+          "count": 15399,
+          "ratio": 0.022008
+        },
+        {
+          "value": "Marketing Specialist",
+          "count": 15091,
+          "ratio": 0.021568
+        },
+        {
+          "value": "Content Strategist",
+          "count": 14889,
+          "ratio": 0.021279
+        },
+        {
+          "value": "Finance Manager",
+          "count": 13952,
+          "ratio": 0.01994
+        },
+        {
+          "value": "R&D Manager",
+          "count": 12131,
+          "ratio": 0.017338
+        },
+        {
+          "value": "HR Business Partner",
+          "count": 8827,
+          "ratio": 0.012616
+        },
+        {
+          "value": "HR Manager",
+          "count": 8805,
+          "ratio": 0.012584
+        },
+        {
+          "value": "Recruiter",
+          "count": 4557,
+          "ratio": 0.006513
+        }
+      ]
+    },
+    "work_mode": {
+      "dtype": "str",
+      "is_bool": false,
+      "nunique": 3,
+      "values": [
+        {
+          "value": "Hybrid",
+          "count": 360070,
+          "ratio": 0.514614
+        },
+        {
+          "value": "Onsite",
+          "count": 196551,
+          "ratio": 0.280912
+        },
+        {
+          "value": "Remote",
+          "count": 143068,
+          "ratio": 0.204474
+        }
+      ]
+    },
+    "uses_ai_tools_at_work": {
+      "dtype": "bool",
+      "is_bool": true,
+      "nunique": 2,
+      "values": [
+        {
+          "value": "True",
+          "count": 425299,
+          "ratio": 0.60784
+        },
+        {
+          "value": "False",
+          "count": 274390,
+          "ratio": 0.39216
+        }
+      ]
+    }
+  },
+  "prior_survey_comparison": {
+    "prior_baseline": {
+      "n_rows": 699689,
+      "n_cols": 29,
+      "missing_total": 0,
+      "duplicate_rows_full": 0,
+      "target_yes_ratio": 0.1779,
+      "target_no_ratio": 0.8221
+    },
+    "discrepancies": [],
+    "dtype_notes": [
+      "타깃 컬럼('attrition')은 정수 0/1이 아닌 문자열('str') 값 ['No', 'Yes']으로 저장되어 있음.",
+      "불리언(bool) 컬럼 ['uses_ai_tools_at_work']은 pandas에서 수치형으로 오분류될 수 있어 범주형으로 명시 분리함.",
+      "pandas 3.0.2 환경에서 문자열 컬럼(6개)의 dtype이 'object'가 아닌 'str'로 로드됨."
+    ]
+  }
+}

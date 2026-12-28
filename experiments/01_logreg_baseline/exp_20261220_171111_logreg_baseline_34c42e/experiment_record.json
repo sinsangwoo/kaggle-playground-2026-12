@@ -1,0 +1,239 @@
+{
+  "experiment_id": "exp_20261220_171111_logreg_baseline_34c42e",
+  "timestamp": "2026-12-20T17:11:11",
+  "status": "completed",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "data_file_info": {
+    "file_name": "train.csv",
+    "file_path": "C:\\Github_public\\kaggle-playground\\2026-12\\train.csv",
+    "file_size_bytes": 101124632,
+    "n_rows": 699689,
+    "n_cols": 29,
+    "missing_total": 0,
+    "duplicate_rows_full": 0,
+    "duplicate_rows_excl_id": 0
+  },
+  "split_config": {
+    "val_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "preprocessing_config": {
+    "treat_bool_as_categorical": true,
+    "numeric_scaler": "StandardScaler",
+    "categorical_encoder": "OneHotEncoder",
+    "ohe_drop": "first",
+    "ohe_handle_unknown": "error",
+    "ohe_sparse_output": true,
+    "explicit_numeric_cols": null,
+    "explicit_categorical_cols": null
+  },
+  "model_config": {
+    "model_name": "LogisticRegression",
+    "solver": "lbfgs",
+    "C": 1.0,
+    "max_iter": 1000,
+    "class_weight": null,
+    "random_state": 42,
+    "tol": 0.0001
+  },
+  "evaluation_config": {
+    "classification_threshold": 0.5,
+    "top_n_coefficients_plot": 30,
+    "figure_dpi": 150,
+    "preferred_korean_fonts": [
+      "Malgun Gothic",
+      "NanumGothic",
+      "Noto Sans KR"
+    ]
+  },
+  "timings": {
+    "data_load_sec": 3.6706,
+    "data_profile_sec": 3.8124,
+    "split_sec": 1.3192,
+    "preprocessor_fit_sec": 3.3883,
+    "preprocessor_val_transform_sec": 0.5844,
+    "preprocessing_stats_sec": 0.7344,
+    "preprocessing_total_sec": 4.831,
+    "model_fit_sec": 4.4548,
+    "predict_sec": 0.0461,
+    "plot_sec": 3.4854,
+    "save_artifacts_sec": 0.0075,
+    "total_elapsed_sec": 23.0312
+  },
+  "warnings": [],
+  "errors": [],
+  "output_paths": {
+    "experiment_dir": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e",
+    "history_file": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\experiment_history.jsonl",
+    "data_profile": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\data_profile.json",
+    "preprocessing_summary": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\preprocessing_summary.json",
+    "coefficients": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\coefficients.csv",
+    "validation_predictions": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\validation_predictions.csv",
+    "plots": {
+      "roc_curve": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\plots\\01_roc_curve.png",
+      "confusion_matrix": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\plots\\02_confusion_matrix.png",
+      "prob_dist_by_class": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\plots\\03_prob_dist_by_class.png",
+      "prob_histogram": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\plots\\04_prob_histogram.png",
+      "model_coefficients": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\plots\\05_model_coefficients.png"
+    },
+    "model_pipeline": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\model_pipeline.joblib",
+    "report": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\report.md",
+    "experiment_record": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\exp_20261220_171111_logreg_baseline_34c42e\\experiment_record.json"
+  },
+  "split_info": {
+    "train_rows": 559751,
+    "train_pos_count": 99590,
+    "train_neg_count": 460161,
+    "train_pos_ratio": 0.177918,
+    "val_rows": 139938,
+    "val_pos_count": 24897,
+    "val_neg_count": 115041,
+    "val_pos_ratio": 0.177915,
+    "target_info": {
+      "raw_dtype": "str",
+      "observed_raw_values": [
+        "No",
+        "Yes"
+      ],
+      "mapping": {
+        "No": 0,
+        "Yes": 1
+      },
+      "class_order": [
+        {
+          "raw_label": "No",
+          "encoded_value": 0,
+          "count": 575202
+        },
+        {
+          "raw_label": "Yes",
+          "encoded_value": 1,
+          "count": 124487
+        }
+      ]
+    }
+  },
+  "training_observability": {
+    "model_name": "LogisticRegression",
+    "model_params_full": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "train_shape": [
+      559751,
+      62
+    ],
+    "val_shape": [
+      139938,
+      62
+    ],
+    "fit_start_time": "2026-12-20T17:11:25",
+    "fit_end_time": "2026-12-20T17:11:29",
+    "fit_elapsed_sec": 4.4548,
+    "n_iter": [
+      30
+    ],
+    "max_iter": 1000,
+    "converged": true,
+    "convergence_warning_detected": false,
+    "model_classes": [
+      0,
+      1
+    ],
+    "intercept": -2.005238563329417
+  },
+  "metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.8313536198166096,
+    "auxiliary_threshold": 0.5,
+    "precision_pos": 0.6362859097127223,
+    "recall_pos": 0.29891151544362776,
+    "f1_pos": 0.40674445932282133,
+    "accuracy": 0.8448670125341222,
+    "confusion_matrix": {
+      "labels": [
+        "No(0)",
+        "Yes(1)"
+      ],
+      "matrix": [
+        [
+          110787,
+          4254
+        ],
+        [
+          17455,
+          7442
+        ]
+      ],
+      "tn": 110787,
+      "fp": 4254,
+      "fn": 17455,
+      "tp": 7442
+    },
+    "classification_report_dict": {
+      "No(0)": {
+        "precision": 0.8638901451942421,
+        "recall": 0.9630218791561269,
+        "f1-score": 0.910766473613035,
+        "support": 115041.0
+      },
+      "Yes(1)": {
+        "precision": 0.6362859097127223,
+        "recall": 0.29891151544362776,
+        "f1-score": 0.40674445932282133,
+        "support": 24897.0
+      },
+      "accuracy": 0.8448670125341222,
+      "macro avg": {
+        "precision": 0.7500880274534822,
+        "recall": 0.6309666972998773,
+        "f1-score": 0.6587554664679282,
+        "support": 139938.0
+      },
+      "weighted avg": {
+        "precision": 0.8233960503037664,
+        "recall": 0.8448670125341222,
+        "f1-score": 0.8210936464339739,
+        "support": 139938.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n       No(0)     0.8639    0.9630    0.9108    115041\n      Yes(1)     0.6363    0.2989    0.4067     24897\n\n    accuracy                         0.8449    139938\n   macro avg     0.7501    0.6310    0.6588    139938\nweighted avg     0.8234    0.8449    0.8211    139938\n",
+    "predicted_probability_stats": {
+      "mean": 0.177653,
+      "std": 0.189981,
+      "min": 0.000958,
+      "q05": 0.01133,
+      "q25": 0.041763,
+      "median": 0.104614,
+      "q75": 0.245497,
+      "q95": 0.606653,
+      "max": 0.996843
+    },
+    "y_pred_binary_counts": {
+      "pred_0_count": 128242,
+      "pred_1_count": 11696,
+      "pred_1_ratio": 0.08358
+    }
+  },
+  "selected_korean_font": "Malgun Gothic"
+}

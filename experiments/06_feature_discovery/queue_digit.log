@@ -1,0 +1,8 @@
+2026-12-27 20:03:26 | [큐 시작] 절전 방지 신호: 설정됨
+2026-12-27 20:03:26 | [시작] V1: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_discovery_20261227\digit\V1 --tag V1 --features income_mod1000
+2026-12-27 20:53:59 | [종료] V1: 종료 코드 0, 3,032초
+2026-12-27 20:53:59 | [시작] null_mod1000: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_discovery_20261227\digit\null_mod1000 --tag null_mod1000 --features null_perm_income_mod1000
+2026-12-27 21:55:52 | [종료] null_mod1000: 종료 코드 0, 3,713초
+2026-12-27 21:55:52 | [시작] V2: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_discovery_20261227\digit\V2 --tag V2 --features income_mod1000,income_value_cat
+2026-12-27 23:05:05 | [종료] V2: 종료 코드 0, 4,153초
+2026-12-27 23:05:05 | [큐 완료]

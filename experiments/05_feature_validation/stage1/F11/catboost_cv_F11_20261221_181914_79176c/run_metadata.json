@@ -1,0 +1,393 @@
+{
+  "run_id": "79176c",
+  "experiment_dir": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c",
+  "command": "python C:\\Github_public\\kaggle-playground\\2026-12\\run_catboost.py --out-root C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11 --tag F11 --features burnout_minus_engagement",
+  "started_at": "2026-12-21T18:19:14",
+  "status": "completed",
+  "config": {
+    "model_name": "CatBoostClassifier",
+    "data": {
+      "train_path": "C:\\Github_public\\kaggle-playground\\2026-12\\train.csv",
+      "test_path": "C:\\Github_public\\kaggle-playground\\2026-12\\test.csv",
+      "sample_submission_path": "C:\\Github_public\\kaggle-playground\\2026-12\\sample_submission.csv",
+      "id_col": "id",
+      "target_col": "attrition",
+      "target_mapping": {
+        "No": 0,
+        "Yes": 1
+      },
+      "submission_columns": [
+        "id",
+        "attrition"
+      ],
+      "treat_bool_as_categorical": true,
+      "unknown_category_policy": "error",
+      "extra_features": [
+        "burnout_minus_engagement"
+      ]
+    },
+    "cv": {
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42,
+      "stratified": true
+    },
+    "catboost": {
+      "iterations": 4000,
+      "learning_rate": 0.08,
+      "depth": 6,
+      "l2_leaf_reg": 3.0,
+      "loss_function": "Logloss",
+      "eval_metric": "AUC:hints=skip_train~false",
+      "random_seed": 42,
+      "thread_count": -1,
+      "early_stopping_rounds": 200,
+      "use_best_model": true
+    },
+    "logging": {
+      "log_every": 50,
+      "status_every": 10,
+      "log_filename": "training.log",
+      "status_filename": "live_status.json",
+      "top_feature_importance": 27,
+      "prediction_hist_bins": 10
+    },
+    "output": {
+      "experiments_root": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11",
+      "run_prefix": "catboost_cv",
+      "history_filename": "catboost_runs_history.jsonl",
+      "submission_filename": "submission.csv"
+    }
+  },
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": "12",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.8.0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4"
+  },
+  "data_report": {
+    "extra_features": [
+      "burnout_minus_engagement"
+    ],
+    "train_shape": [
+      699689,
+      30
+    ],
+    "test_shape": [
+      299867,
+      29
+    ],
+    "sample_shape": [
+      299867,
+      2
+    ],
+    "train_nrows_limit": null,
+    "numeric_cols": [
+      "age",
+      "job_level",
+      "monthly_income",
+      "stock_option_level",
+      "salary_hike_pct",
+      "years_at_company",
+      "total_working_years",
+      "years_since_promotion",
+      "num_prior_companies",
+      "commute_minutes",
+      "overtime_hours_per_week",
+      "business_travel_days_per_year",
+      "training_hours",
+      "manager_support_score",
+      "burnout_score",
+      "engagement_score",
+      "work_life_balance_score",
+      "performance_rating",
+      "last_review_score",
+      "perceived_ai_job_risk",
+      "burnout_minus_engagement"
+    ],
+    "categorical_cols": [
+      "gender",
+      "marital_status",
+      "education_level",
+      "department",
+      "job_role",
+      "work_mode",
+      "uses_ai_tools_at_work"
+    ],
+    "missing_values_train_features": 0,
+    "missing_values_test_features": 0,
+    "positive_count": 124487,
+    "positive_ratio": 0.17791761768442838,
+    "unseen_test_categories": {},
+    "unknown_category_policy": "error",
+    "test_order_matches_sample": true
+  },
+  "finished_at": "2026-12-21T19:21:44",
+  "total_seconds": 3750.44,
+  "fold_results": [
+    {
+      "fold": 1,
+      "train_rows": 559751,
+      "valid_rows": 139938,
+      "iterations_run": 1208,
+      "early_stopped": true,
+      "best_iteration": 1008,
+      "tree_count": 1008,
+      "best_valid_auc_during_training": 0.835729907089428,
+      "final_train_auc": 0.8451179986523178,
+      "final_valid_auc": 0.835729907089428,
+      "final_train_loss": 0.34089881712683184,
+      "final_valid_loss": 0.3509678279000932,
+      "last_iter_train_auc_internal": 0.8471776352014773,
+      "last_iter_valid_auc": 0.8356617684641496,
+      "train_seconds": 907.42,
+      "reused_from_previous_run": false
+    },
+    {
+      "fold": 2,
+      "train_rows": 559751,
+      "valid_rows": 139938,
+      "iterations_run": 1060,
+      "early_stopped": true,
+      "best_iteration": 860,
+      "tree_count": 860,
+      "best_valid_auc_during_training": 0.8359827794884671,
+      "final_train_auc": 0.8436882905212821,
+      "final_valid_auc": 0.8359827794884671,
+      "final_train_loss": 0.34251226316040445,
+      "final_valid_loss": 0.35048831792067137,
+      "last_iter_train_auc_internal": 0.8455961957952078,
+      "last_iter_valid_auc": 0.835917776494763,
+      "train_seconds": 893.38,
+      "reused_from_previous_run": false
+    },
+    {
+      "fold": 3,
+      "train_rows": 559751,
+      "valid_rows": 139938,
+      "iterations_run": 1090,
+      "early_stopped": true,
+      "best_iteration": 890,
+      "tree_count": 890,
+      "best_valid_auc_during_training": 0.8347475265145773,
+      "final_train_auc": 0.8441949348832843,
+      "final_valid_auc": 0.8347475265145773,
+      "final_train_loss": 0.34201565164425285,
+      "final_valid_loss": 0.3518414727229731,
+      "last_iter_train_auc_internal": 0.8462407348658592,
+      "last_iter_valid_auc": 0.8346469988373146,
+      "train_seconds": 788.56,
+      "reused_from_previous_run": false
+    },
+    {
+      "fold": 4,
+      "train_rows": 559751,
+      "valid_rows": 139938,
+      "iterations_run": 867,
+      "early_stopped": true,
+      "best_iteration": 667,
+      "tree_count": 667,
+      "best_valid_auc_during_training": 0.8361907867129879,
+      "final_train_auc": 0.8419093057521241,
+      "final_valid_auc": 0.8361907867129879,
+      "final_train_loss": 0.34425477042224917,
+      "final_valid_loss": 0.35075067785227126,
+      "last_iter_train_auc_internal": 0.8439170121827918,
+      "last_iter_valid_auc": 0.8361055282185531,
+      "train_seconds": 540.32,
+      "reused_from_previous_run": false
+    },
+    {
+      "fold": 5,
+      "train_rows": 559752,
+      "valid_rows": 139937,
+      "iterations_run": 937,
+      "early_stopped": true,
+      "best_iteration": 737,
+      "tree_count": 737,
+      "best_valid_auc_during_training": 0.8352173175318194,
+      "final_train_auc": 0.8428192518276042,
+      "final_valid_auc": 0.8352173175318194,
+      "final_train_loss": 0.34335370828514616,
+      "final_valid_loss": 0.35134318667257286,
+      "last_iter_train_auc_internal": 0.844820412501894,
+      "last_iter_valid_auc": 0.8351787141185802,
+      "train_seconds": 550.31,
+      "reused_from_previous_run": false
+    }
+  ],
+  "model_save": [
+    {
+      "fold": 1,
+      "path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\fold_1\\model.cbm",
+      "saved": true,
+      "reload_verified": true,
+      "reused_from_previous_run": false,
+      "size_bytes": 1328356,
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "fold": 2,
+      "path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\fold_2\\model.cbm",
+      "saved": true,
+      "reload_verified": true,
+      "reused_from_previous_run": false,
+      "size_bytes": 1142024,
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "fold": 3,
+      "path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\fold_3\\model.cbm",
+      "saved": true,
+      "reload_verified": true,
+      "reused_from_previous_run": false,
+      "size_bytes": 1184832,
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "fold": 4,
+      "path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\fold_4\\model.cbm",
+      "saved": true,
+      "reload_verified": true,
+      "reused_from_previous_run": false,
+      "size_bytes": 906652,
+      "reload_max_abs_diff": 0.0
+    },
+    {
+      "fold": 5,
+      "path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\fold_5\\model.cbm",
+      "saved": true,
+      "reload_verified": true,
+      "reused_from_previous_run": false,
+      "size_bytes": 983572,
+      "reload_max_abs_diff": 0.0
+    }
+  ],
+  "final": {
+    "oof_auc": 0.8355682457974644,
+    "oof_loss": 0.35107829623513376,
+    "fold_valid_auc_mean": 0.8355736634674559,
+    "fold_valid_auc_std": 0.0005257592184616663,
+    "fold_train_auc_mean": 0.8435459563273225,
+    "best_valid_auc_max": 0.8361907867129879,
+    "best_iteration_mean": 832.4,
+    "any_early_stopped": true,
+    "submission_verification": {
+      "all_passed": true,
+      "checks": {
+        "columns_exact": true,
+        "row_count_matches_sample": true,
+        "id_no_missing": true,
+        "id_no_duplicates": true,
+        "id_order_matches_sample": true,
+        "pred_no_missing": true,
+        "pred_finite": true,
+        "pred_in_0_1": true,
+        "pred_not_constant": true,
+        "pred_not_binary": true
+      },
+      "file_path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\submission.csv",
+      "file_size_bytes": 8374495,
+      "shape": [
+        299867,
+        2
+      ],
+      "pred_mean": 0.1781083332043051,
+      "pred_min": 0.0006029564346003,
+      "pred_max": 0.9825670593200584,
+      "head_3": [
+        {
+          "id": 699689,
+          "attrition": 0.3006372959004461
+        },
+        {
+          "id": 699690,
+          "attrition": 0.0212226642206359
+        },
+        {
+          "id": 699691,
+          "attrition": 0.1656881038814198
+        }
+      ]
+    },
+    "prediction_distribution": {
+      "oof": {
+        "mean": 0.17793706769559628,
+        "std": 0.19126108460697275,
+        "min": 0.0006530496590161185,
+        "q01": 0.003914774074682334,
+        "q25": 0.033493405231152254,
+        "median": 0.10287692098206923,
+        "q75": 0.2605746352722958,
+        "q99": 0.785206107029851,
+        "max": 0.9932218966607133,
+        "share_ge_0_5": 0.0876375075211987
+      },
+      "test": {
+        "mean": 0.17810833320430514,
+        "std": 0.19117119873065846,
+        "min": 0.0006029564346003795,
+        "q01": 0.003913427815357543,
+        "q25": 0.0336911450907838,
+        "median": 0.10332211055662255,
+        "q75": 0.26079698953362296,
+        "q99": 0.7826896817446474,
+        "max": 0.9825670593200583,
+        "share_ge_0_5": 0.08796899958981816
+      },
+      "train_positive_rate": 0.17791761768442838
+    },
+    "top10_features": [
+      {
+        "feature": "burnout_minus_engagement",
+        "importance_mean": 31.393899676178073
+      },
+      {
+        "feature": "burnout_score",
+        "importance_mean": 10.460553007600192
+      },
+      {
+        "feature": "manager_support_score",
+        "importance_mean": 9.656672941099055
+      },
+      {
+        "feature": "engagement_score",
+        "importance_mean": 7.973456641493175
+      },
+      {
+        "feature": "salary_hike_pct",
+        "importance_mean": 5.97888039651429
+      },
+      {
+        "feature": "overtime_hours_per_week",
+        "importance_mean": 5.291651061710089
+      },
+      {
+        "feature": "years_since_promotion",
+        "importance_mean": 5.071874257544149
+      },
+      {
+        "feature": "perceived_ai_job_risk",
+        "importance_mean": 3.9845731038218495
+      },
+      {
+        "feature": "work_life_balance_score",
+        "importance_mean": 3.8838773790225276
+      },
+      {
+        "feature": "work_mode",
+        "importance_mean": 1.9282743472028756
+      }
+    ]
+  },
+  "error": null,
+  "warnings": [],
+  "errors_logged": [],
+  "log_persistence": {
+    "log_path": "C:\\Github_public\\kaggle-playground\\2026-12\\experiments\\feature_validation_20261221\\stage1\\F11\\catboost_cv_F11_20261221_181914_79176c\\training.log",
+    "log_size_bytes": 46726
+  }
+}

@@ -1,0 +1,16 @@
+2026-12-22 17:31:23 | [큐 시작] 절전 방지 신호: 설정됨
+2026-12-22 17:31:23 | [시작] null_CC018: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\null_CC018 --tag null_CC018 --features null_perm_dept_x_ai_tools
+2026-12-22 18:23:58 | [종료] null_CC018: 종료 코드 0, 3,155초
+2026-12-22 18:23:58 | [시작] F03: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\F03 --tag F03 --features job_change_rate
+2026-12-27 13:06:45 | [큐 시작] 절전 방지 신호: 설정됨
+2026-12-27 13:06:45 | [건너뜀] null_CC018: 완료된 실행 있음 catboost_cv_null_CC018_20261222_173125_b99e39 (설정 확인 통과)
+2026-12-27 13:06:45 | [재개 대상] F03: catboost_cv_F03_20261222_182400_b4aa73 (저장된 Fold 4개, 설정 확인 통과)
+2026-12-27 13:06:45 | [시작] F03: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\F03 --tag F03 --features job_change_rate --resume C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\F03\catboost_cv_F03_20261222_182400_b4aa73
+2026-12-27 13:12:14 | [종료] F03: 종료 코드 0, 328초
+2026-12-27 13:12:14 | [시작] F05: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\F05 --tag F05 --features promo_stagnation_ratio
+2026-12-27 13:46:25 | [종료] F05: 종료 코드 0, 2,052초
+2026-12-27 13:46:25 | [시작] F15: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\F15 --tag F15 --features ai_risk_z_within_role
+2026-12-27 14:33:15 | [종료] F15: 종료 코드 0, 2,810초
+2026-12-27 14:33:15 | [시작] CC018: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_validation_20261221\stage1b\CC018 --tag CC018 --features dept_x_ai_tools
+2026-12-27 15:21:08 | [종료] CC018: 종료 코드 0, 2,873초
+2026-12-27 15:21:08 | [큐 완료]

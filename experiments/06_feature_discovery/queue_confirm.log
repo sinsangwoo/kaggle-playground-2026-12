@@ -1,0 +1,8 @@
+2026-12-28 02:04:41 | [큐 시작] 절전 방지 신호: 설정됨
+2026-12-28 02:04:41 | [시작] base_s2027: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_discovery_20261227\confirm\base_s2027 --tag base_s2027 --cv-seed 2027
+2026-12-28 02:42:34 | [종료] base_s2027: 종료 코드 0, 2,273초
+2026-12-28 02:42:34 | [시작] V2_s2027: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_discovery_20261227\confirm\V2_s2027 --tag V2_s2027 --cv-seed 2027 --features income_mod1000,income_value_cat
+2026-12-28 03:46:21 | [종료] V2_s2027: 종료 코드 0, 3,826초
+2026-12-28 03:46:21 | [시작] V1_s2027: C:\Python313\python.exe C:\Github_public\kaggle-playground\2026-12\run_catboost.py --out-root C:\Github_public\kaggle-playground\2026-12\experiments\feature_discovery_20261227\confirm\V1_s2027 --tag V1_s2027 --cv-seed 2027 --features income_mod1000
+2026-12-28 04:42:05 | [종료] V1_s2027: 종료 코드 0, 3,344초
+2026-12-28 04:42:05 | [큐 완료]

@@ -1,0 +1,491 @@
+{
+  "mission": "Mission B — Statistical Feature Candidate Discovery",
+  "train_path": "C:\\Github_public\\kaggle-playground\\2026-12\\train.csv",
+  "n_rows": 699689,
+  "n_cols": 29,
+  "n_numeric": 20,
+  "n_categorical_incl_bool": 7,
+  "target_distribution": {
+    "No": 575202,
+    "Yes": 124487,
+    "attrition_rate": 0.17791761768442838
+  },
+  "random_seed": 42,
+  "mi_numeric_sample_size": 100000,
+  "mi_numeric_neighbors": 5,
+  "multiple_testing_correction": "Benjamini-Hochberg FDR (q-value, plus log10-space BH to avoid underflow)",
+  "id_leakage_check": {
+    "n_unique": 699689,
+    "min_id": 0,
+    "max_id": 699688,
+    "pearson_r": -0.000774113725276038,
+    "pearson_p": 0.5172921817212552,
+    "spearman_rho": -0.0007741137252760406,
+    "spearman_p": 0.517292181721267,
+    "roc_auc": 0.4994156850518314,
+    "decile_rate_min": 0.17516579007546307,
+    "decile_rate_max": 0.1802512541268276,
+    "decile_rate_range": 0.0050854640513645355,
+    "decile_rates": [
+      0.178965,
+      0.179051,
+      0.17795,
+      0.178265,
+      0.176564,
+      0.175166,
+      0.180251,
+      0.17675,
+      0.17815,
+      0.178065
+    ]
+  },
+  "multicollinearity": {
+    "correlation_matrix_condition_number": 37.56141659200687,
+    "max_vif": 5.51735908213909,
+    "max_vif_feature": "total_working_years",
+    "n_vif_ge_5": 1,
+    "n_vif_ge_10": 0,
+    "n_high_corr_pairs_ge_030": 26
+  },
+  "counts": {
+    "univariate_features": 27,
+    "feature_relationships_rows": 378,
+    "nonlinear_features": 20,
+    "interaction_total_pairs": 351,
+    "interaction_num_x_num": 190,
+    "interaction_num_x_cat": 140,
+    "interaction_cat_x_cat": 21,
+    "interaction_fdr_sig_global": 121,
+    "interaction_nn_quad_ctrl_sig": 80,
+    "interaction_needs_validation": 43
+  },
+  "top_univariate_numeric": [
+    {
+      "feature": "engagement_score",
+      "cohens_d": -1.0707791119418348,
+      "roc_auc_strength": 0.7785144670883558,
+      "pearson_r": -0.3789674043943091,
+      "spearman_rho": -0.3690820282548155,
+      "mi_sampled_nats": 0.08137817233733369
+    },
+    {
+      "feature": "burnout_score",
+      "cohens_d": 1.065253983277339,
+      "roc_auc_strength": 0.7784005578993477,
+      "pearson_r": 0.37729093741288827,
+      "spearman_rho": 0.3689388411985339,
+      "mi_sampled_nats": 0.07642173612847292
+    },
+    {
+      "feature": "manager_support_score",
+      "cohens_d": -0.7937044527458403,
+      "roc_auc_strength": 0.7136015892080336,
+      "pearson_r": -0.290460592705373,
+      "spearman_rho": -0.2830378188600553,
+      "mi_sampled_nats": 0.04548131633775521
+    },
+    {
+      "feature": "work_life_balance_score",
+      "cohens_d": -0.6755849618361811,
+      "roc_auc_strength": 0.6812176554501155,
+      "pearson_r": -0.25015836704584626,
+      "spearman_rho": -0.24019327623609366,
+      "mi_sampled_nats": 0.03151342196054863
+    },
+    {
+      "feature": "overtime_hours_per_week",
+      "cohens_d": 0.647955023118428,
+      "roc_auc_strength": 0.6643089400561373,
+      "pearson_r": 0.24053121355204926,
+      "spearman_rho": 0.217691787143828,
+      "mi_sampled_nats": 0.02716519934586481
+    },
+    {
+      "feature": "performance_rating",
+      "cohens_d": -0.5047993799992002,
+      "roc_auc_strength": 0.6244986987034427,
+      "pearson_r": -0.18955726127555916,
+      "spearman_rho": -0.19000220865586506,
+      "mi_sampled_nats": 0.01876329450688239
+    },
+    {
+      "feature": "salary_hike_pct",
+      "cohens_d": -0.4477120871805524,
+      "roc_auc_strength": 0.6227442779040866,
+      "pearson_r": -0.16876866729977094,
+      "spearman_rho": -0.16262493457038876,
+      "mi_sampled_nats": 0.01615960725986354
+    },
+    {
+      "feature": "years_since_promotion",
+      "cohens_d": 0.3212183523054835,
+      "roc_auc_strength": 0.5859211160024393,
+      "pearson_r": 0.12193138155149881,
+      "spearman_rho": 0.11390995870024055,
+      "mi_sampled_nats": 0.010007837882563209
+    },
+    {
+      "feature": "perceived_ai_job_risk",
+      "cohens_d": 0.2781018571372865,
+      "roc_auc_strength": 0.5784664508817883,
+      "pearson_r": 0.10576185403456317,
+      "spearman_rho": 0.10397377675682397,
+      "mi_sampled_nats": 0.006655651447406319
+    },
+    {
+      "feature": "commute_minutes",
+      "cohens_d": 0.2681560643732082,
+      "roc_auc_strength": 0.572895011929198,
+      "pearson_r": 0.10201956824027714,
+      "spearman_rho": 0.09659921344500537,
+      "mi_sampled_nats": 0.006174031868975138
+    }
+  ],
+  "top_univariate_categorical": [
+    {
+      "feature": "work_mode",
+      "cramers_v": 0.11422978657377296,
+      "rate_gap": 0.12534462371579547,
+      "cv5_auc": 0.5780878458106768,
+      "mi_full_exact_nats": 0.006623362704313435
+    },
+    {
+      "feature": "job_role",
+      "cramers_v": 0.024056515118151198,
+      "rate_gap": 0.034156572329634344,
+      "cv5_auc": 0.5159667374305752,
+      "mi_full_exact_nats": 0.00029191567598178987
+    },
+    {
+      "feature": "department",
+      "cramers_v": 0.011633980031834792,
+      "rate_gap": 0.012545989727528017,
+      "cv5_auc": 0.5075765227160254,
+      "mi_full_exact_nats": 6.748159018566194e-05
+    },
+    {
+      "feature": "marital_status",
+      "cramers_v": 0.005983998794766729,
+      "rate_gap": 0.009097857743465276,
+      "cv5_auc": 0.5023817955844168,
+      "mi_full_exact_nats": 1.7818491432265715e-05
+    },
+    {
+      "feature": "education_level",
+      "cramers_v": 0.004479151988640583,
+      "rate_gap": 0.00638858080368071,
+      "cv5_auc": 0.5021217796855265,
+      "mi_full_exact_nats": 1.0041914131474206e-05
+    },
+    {
+      "feature": "gender",
+      "cramers_v": 0.005872035425225488,
+      "rate_gap": 0.030465419598073834,
+      "cv5_auc": 0.5016880571148788,
+      "mi_full_exact_nats": 1.7803399239402218e-05
+    },
+    {
+      "feature": "uses_ai_tools_at_work",
+      "cramers_v": 0.0021063285046092105,
+      "rate_gap": 0.0016499355445691588,
+      "cv5_auc": 0.5007441237061175,
+      "mi_full_exact_nats": 2.217158505180006e-06
+    }
+  ],
+  "top_nonlinear": [
+    {
+      "feature": "years_since_promotion",
+      "pattern_class": "약한 비단조/굴곡(Mild Non-monotonic)",
+      "pearson_r": 0.12193138155149881,
+      "spearman_rho": 0.11390995870024055,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.002464276791942277,
+      "g_bin_vs_lin": 865.3996959802462
+    },
+    {
+      "feature": "years_at_company",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": -0.04187105236547051,
+      "spearman_rho": -0.04520325685096383,
+      "delta_auc_quad": 0.00033088995592578385,
+      "delta_auc_bin": 0.0008406157871699849,
+      "g_bin_vs_lin": 312.6476235878654
+    },
+    {
+      "feature": "business_travel_days_per_year",
+      "pattern_class": "거의 무관계(Flat/Weak)",
+      "pearson_r": 0.010496228184674652,
+      "spearman_rho": 0.009228811849655287,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.0006863050748572297,
+      "g_bin_vs_lin": 15.010757059440948
+    },
+    {
+      "feature": "training_hours",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": 0.01701222525213312,
+      "spearman_rho": 0.017031439570739902,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.0005643204704998128,
+      "g_bin_vs_lin": 32.930661915102974
+    },
+    {
+      "feature": "perceived_ai_job_risk",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": 0.10576185403456317,
+      "spearman_rho": 0.10397377675682397,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.0005487624042509465,
+      "g_bin_vs_lin": 348.0128057503607
+    },
+    {
+      "feature": "age",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": -0.03328548453772025,
+      "spearman_rho": -0.03296028780540715,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.00047961346703062624,
+      "g_bin_vs_lin": 70.78640103363432
+    },
+    {
+      "feature": "total_working_years",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": -0.03142547701687938,
+      "spearman_rho": -0.03378846622800403,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.0003997343830167699,
+      "g_bin_vs_lin": 165.55332073010504
+    },
+    {
+      "feature": "stock_option_level",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": -0.014404354389544247,
+      "spearman_rho": -0.015137417414766187,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.00016221187348797184,
+      "g_bin_vs_lin": 19.583598417928442
+    },
+    {
+      "feature": "num_prior_companies",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": 0.034333673160031775,
+      "spearman_rho": 0.033452995157827466,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 3.715857317210247e-05,
+      "g_bin_vs_lin": 68.9336819651071
+    },
+    {
+      "feature": "performance_rating",
+      "pattern_class": "선형 근사(Linear/Near-linear)",
+      "pearson_r": -0.18955726127555916,
+      "spearman_rho": -0.19000220865586506,
+      "delta_auc_quad": 0.0,
+      "delta_auc_bin": 0.0,
+      "g_bin_vs_lin": 86.58325929485727
+    }
+  ],
+  "top_interactions_overall": [
+    {
+      "candidate_id": "CC_018",
+      "interaction_type": "cat_x_cat",
+      "feature_1": "department",
+      "feature_2": "uses_ai_tools_at_work",
+      "llr_g_stat": 35.441385593498126,
+      "df": 7,
+      "delta_auc": 0.001542481609646762,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "높음(비선형 셀 효과 뚜렷)"
+    },
+    {
+      "candidate_id": "CC_013",
+      "interaction_type": "cat_x_cat",
+      "feature_1": "education_level",
+      "feature_2": "job_role",
+      "llr_g_stat": 65.18157123913988,
+      "df": 72,
+      "delta_auc": 0.001518224451027228,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "낮음(비유의)"
+    },
+    {
+      "candidate_id": "CC_020",
+      "interaction_type": "cat_x_cat",
+      "feature_1": "job_role",
+      "feature_2": "uses_ai_tools_at_work",
+      "llr_g_stat": 47.86932011821773,
+      "df": 24,
+      "delta_auc": 0.0009401906553420103,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "중간(효과 소폭)"
+    },
+    {
+      "candidate_id": "CC_012",
+      "interaction_type": "cat_x_cat",
+      "feature_1": "education_level",
+      "feature_2": "department",
+      "llr_g_stat": 23.795862333499826,
+      "df": 21,
+      "delta_auc": 0.000929748043647205,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "낮음(비유의)"
+    },
+    {
+      "candidate_id": "NC_084",
+      "interaction_type": "num_x_cat",
+      "feature_1": "business_travel_days_per_year",
+      "feature_2": "uses_ai_tools_at_work",
+      "llr_g_stat": 15.085579646402039,
+      "df": 1,
+      "delta_auc": 0.0008967478014209052,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "중간(범주별 기울기 차이 존재, 효과 소폭)"
+    },
+    {
+      "candidate_id": "CC_004",
+      "interaction_type": "cat_x_cat",
+      "feature_1": "gender",
+      "feature_2": "job_role",
+      "llr_g_stat": 58.89456631359644,
+      "df": 72,
+      "delta_auc": 0.0008363393153157928,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "낮음(비유의)"
+    },
+    {
+      "candidate_id": "NN_057",
+      "interaction_type": "num_x_num",
+      "feature_1": "stock_option_level",
+      "feature_2": "total_working_years",
+      "llr_g_stat": 38.928388094645925,
+      "df": 1,
+      "delta_auc": 0.0006760451804124212,
+      "quad_ctrl_g_stat": 32.21349386416841,
+      "quad_ctrl_delta_auc": 0.0006113249107577712,
+      "interaction_possibility": "중간(이차항 통제 후 유의 유지, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NN_042",
+      "interaction_type": "num_x_num",
+      "feature_1": "monthly_income",
+      "feature_2": "years_since_promotion",
+      "llr_g_stat": 57.495235186070204,
+      "df": 1,
+      "delta_auc": 0.0006520453914723445,
+      "quad_ctrl_g_stat": 79.8890959804412,
+      "quad_ctrl_delta_auc": 0.00043143798705047587,
+      "interaction_possibility": "중간(이차항 통제 후 유의 유지, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NC_026",
+      "interaction_type": "num_x_cat",
+      "feature_1": "stock_option_level",
+      "feature_2": "job_role",
+      "llr_g_stat": 28.63655849150382,
+      "df": 24,
+      "delta_auc": 0.0005836585989259513,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "낮음(비유의)"
+    },
+    {
+      "candidate_id": "NN_086",
+      "interaction_type": "num_x_num",
+      "feature_1": "years_at_company",
+      "feature_2": "total_working_years",
+      "llr_g_stat": 149.09883291472215,
+      "df": 1,
+      "delta_auc": 0.0005686661342839683,
+      "quad_ctrl_g_stat": 57.94693969050422,
+      "quad_ctrl_delta_auc": 0.0005656874527739664,
+      "interaction_possibility": "중간(이차항 통제 후 유의 유지, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NN_007",
+      "interaction_type": "num_x_num",
+      "feature_1": "age",
+      "feature_2": "years_since_promotion",
+      "llr_g_stat": 48.47262108605355,
+      "df": 1,
+      "delta_auc": 0.0005223707489593332,
+      "quad_ctrl_g_stat": 60.4697580159409,
+      "quad_ctrl_delta_auc": 0.0003430030475273238,
+      "interaction_possibility": "중간(이차항 통제 후 유의 유지, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NC_019",
+      "interaction_type": "num_x_cat",
+      "feature_1": "monthly_income",
+      "feature_2": "job_role",
+      "llr_g_stat": 91.47819660382811,
+      "df": 24,
+      "delta_auc": 0.0005203490514028575,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "중간(범주별 기울기 차이 존재, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NN_006",
+      "interaction_type": "num_x_num",
+      "feature_1": "age",
+      "feature_2": "total_working_years",
+      "llr_g_stat": 98.91544818656985,
+      "df": 1,
+      "delta_auc": 0.0005142939999075447,
+      "quad_ctrl_g_stat": 14.460540995001793,
+      "quad_ctrl_delta_auc": 0.00021910444034911603,
+      "interaction_possibility": "중간(이차항 통제 후 유의 유지, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NC_138",
+      "interaction_type": "num_x_cat",
+      "feature_1": "perceived_ai_job_risk",
+      "feature_2": "job_role",
+      "llr_g_stat": 201.44359214918222,
+      "df": 24,
+      "delta_auc": 0.0005099595783282229,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "중간(범주별 기울기 차이 존재, 효과 소폭)"
+    },
+    {
+      "candidate_id": "NC_137",
+      "interaction_type": "num_x_cat",
+      "feature_1": "perceived_ai_job_risk",
+      "feature_2": "department",
+      "llr_g_stat": 163.13953542662784,
+      "df": 7,
+      "delta_auc": 0.00047370338411500956,
+      "quad_ctrl_g_stat": NaN,
+      "quad_ctrl_delta_auc": NaN,
+      "interaction_possibility": "중간(범주별 기울기 차이 존재, 효과 소폭)"
+    }
+  ],
+  "elapsed_seconds": 725.22,
+  "outputs": [
+    "run_mission_b.py",
+    "univariate_target_stats.csv",
+    "categorical_target_breakdown.csv",
+    "feature_relationships.csv",
+    "numeric_pearson_matrix.csv",
+    "numeric_spearman_matrix.csv",
+    "cat_cat_cramers_v_matrix.csv",
+    "num_cat_eta_matrix.csv",
+    "nonlinear_analysis.csv",
+    "nonlinear_bins.csv",
+    "interaction_candidates.csv",
+    "interaction_2d_grids.csv",
+    "redundancy_analysis.csv",
+    "run_summary.json",
+    "plots/01_numeric_correlation_heatmap.png",
+    "plots/02_num_cat_eta_heatmap.png",
+    "plots/03_top_nonlinear_curves.png",
+    "plots/04_top_interaction_heatmaps.png",
+    "plots/05_multicollinearity_vif_r2.png"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "n_A_candidates": 24,
+  "n_B_interaction_candidates_included": 43,
+  "n_B_nonlinear_candidates_included": 1,
+  "n_B_interactions_total_screened": 351,
+  "counts_by_source": {
+    "B만": 36,
+    "A만": 14,
+    "A+B(공통)": 10
+  },
+  "A_plus_B_pairs": {
+    "F01": [
+      "NN_086"
+    ],
+    "F02": [
+      "NN_086"
+    ],
+    "F23": [
+      "NN_006"
+    ],
+    "F15": [
+      "NC_138"
+    ],
+    "F06": [
+      "NN_025"
+    ],
+    "F09": [
+      "NC_018"
+    ],
+    "F21": [
+      "NN_148"
+    ],
+    "F12": [
+      "NN_181"
+    ],
+    "F03": [
+      "NN_101"
+    ],
+    "F04": [
+      "NN_101"
+    ]
+  },
+  "B_interactions_matched_to_A": [
+    "NC_018",
+    "NC_138",
+    "NN_006",
+    "NN_025",
+    "NN_086",
+    "NN_101",
+    "NN_148",
+    "NN_181"
+  ],
+  "note": "우선순위 미확정. 정렬은 출처 구분 → ID 순서일 뿐이다."
+}

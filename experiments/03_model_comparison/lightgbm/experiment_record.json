@@ -1,0 +1,239 @@
+{
+  "experiment_id": "exp_20261221_002634_lightgbm",
+  "model_key": "lightgbm",
+  "model_name": "LGBMClassifier",
+  "timestamp": "2026-12-21T00:27:23",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "split_config": {
+    "val_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "preprocessing": {
+    "numeric": "원본 수치형 20개 유지 (scaling 미적용 — 트리 분할은 단조 변환 불변)",
+    "categorical": "범주형 6개 + bool(uses_ai_tools_at_work) 1개를 Train 기준 categories의 pandas.Categorical로 변환, LightGBM 네이티브 범주 분할 사용",
+    "categories_fit_on_train": {
+      "gender": [
+        "Female",
+        "Male",
+        "Non-binary",
+        "Prefer not to say"
+      ],
+      "marital_status": [
+        "Divorced",
+        "Married",
+        "Single"
+      ],
+      "education_level": [
+        "Bachelors",
+        "High School",
+        "Masters",
+        "PhD"
+      ],
+      "department": [
+        "Customer Support",
+        "Engineering",
+        "Finance",
+        "Human Resources",
+        "Marketing",
+        "Operations",
+        "Research & Development",
+        "Sales"
+      ],
+      "job_role": [
+        "Account Executive",
+        "Accountant",
+        "Content Strategist",
+        "Customer Success Manager",
+        "Data Engineer",
+        "Engineering Manager",
+        "Finance Manager",
+        "Financial Analyst",
+        "Growth Manager",
+        "HR Business Partner",
+        "HR Manager",
+        "Marketing Specialist",
+        "Operations Analyst",
+        "Operations Manager",
+        "Product Researcher",
+        "Program Manager",
+        "QA Engineer",
+        "R&D Manager",
+        "Recruiter",
+        "Research Scientist",
+        "Sales Development Rep",
+        "Sales Manager",
+        "Software Engineer",
+        "Support Specialist",
+        "Support Team Lead"
+      ],
+      "work_mode": [
+        "Hybrid",
+        "Onsite",
+        "Remote"
+      ],
+      "uses_ai_tools_at_work": [
+        "False",
+        "True"
+      ]
+    },
+    "final_input_columns": 27
+  },
+  "hyperparameters": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "hyperparameters_full": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.05,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 500,
+    "n_jobs": -1,
+    "num_leaves": 31,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbose": -1
+  },
+  "timings": {
+    "preprocessing_sec": 0.7343,
+    "fit_sec": 31.3826,
+    "train_predict_sec": 2.5625,
+    "val_predict_sec": 0.6896,
+    "test_predict_sec": 1.3121
+  },
+  "model_size_mb": 1.699,
+  "model_txt_size_mb": 1.66,
+  "train_metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.8505813836861522,
+    "pr_auc": 0.5748577957235763,
+    "log_loss": 0.3381963606195304,
+    "brier_score": 0.1060321085879761,
+    "threshold": 0.5,
+    "accuracy": 0.8511909759875373,
+    "precision": 0.6610015414410497,
+    "recall": 0.33585701375640126,
+    "f1": 0.44540321721529774,
+    "tn": 443007,
+    "fp": 17154,
+    "fn": 66142,
+    "tp": 33448,
+    "pred_prob_stats": {
+      "mean": 0.1779261415034926,
+      "std": 0.1918111600959733,
+      "min": 0.0008349424013314259,
+      "q01": 0.003938647089530191,
+      "q05": 0.00792004007465481,
+      "q25": 0.03446052268741097,
+      "median": 0.10144924327087476,
+      "q75": 0.25940803974358934,
+      "q95": 0.6046063447577605,
+      "q99": 0.7793612666690226,
+      "max": 0.9867632770190028
+    },
+    "pred_prob_by_class": {
+      "no_mean": 0.13107990841985426,
+      "no_std": 0.14670779257861757,
+      "no_median": 0.07466615181190023,
+      "yes_mean": 0.39438170392944,
+      "yes_std": 0.22438047686431986,
+      "yes_median": 0.37804550457619257,
+      "mean_separation": 0.26330179550958577
+    }
+  },
+  "val_metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.8351423645881914,
+    "pr_auc": 0.5386875764940456,
+    "log_loss": 0.35162380384468434,
+    "brier_score": 0.11004827548898279,
+    "threshold": 0.5,
+    "accuracy": 0.8462676328088153,
+    "precision": 0.6338395823445657,
+    "recall": 0.3218460055428365,
+    "f1": 0.4269160073523536,
+    "tn": 110412,
+    "fp": 4629,
+    "fn": 16884,
+    "tp": 8013,
+    "pred_prob_stats": {
+      "mean": 0.17752056939220603,
+      "std": 0.19157799102664477,
+      "min": 0.0006395509711990867,
+      "q01": 0.003961361896976428,
+      "q05": 0.00807481059844805,
+      "q25": 0.03466977366689716,
+      "median": 0.10061487649080834,
+      "q75": 0.2576741524556732,
+      "q95": 0.6050348302770985,
+      "q99": 0.7788807769182102,
+      "max": 0.9821978757721342
+    },
+    "pred_prob_by_class": {
+      "no_mean": 0.13317302847794077,
+      "no_std": 0.15022458375857622,
+      "no_median": 0.07536776404142757,
+      "yes_mean": 0.3824362401283585,
+      "yes_std": 0.2256902286552506,
+      "yes_median": 0.36319674790162293,
+      "mean_separation": 0.2492632116504177
+    }
+  },
+  "overfitting_gap": {
+    "roc_auc_train_minus_val": 0.01543901909796086,
+    "log_loss_val_minus_train": 0.013427443225153934,
+    "f1_train_minus_val": 0.018487209862944165,
+    "accuracy_train_minus_val": 0.004923343178722006
+  },
+  "training_observability": {
+    "stopping_condition": "n_estimators=500 도달",
+    "early_stopping_enabled": false,
+    "early_stopping_note": "Validation 누수를 방지하기 위해 early stopping 미사용. eval_set은 반복별 지표 관측 전용.",
+    "n_trees_built": 500,
+    "observed_best_val_auc_step": 331,
+    "observed_best_val_auc": 0.8351794918486247,
+    "observed_best_val_auc_train_auc": 0.8456642293883756,
+    "final_val_minus_best_val_auc": -3.7127260433367226e-05,
+    "observed_best_val_logloss_step": 331,
+    "observed_best_val_logloss": 0.35158023811724776,
+    "parity_with_exp2c_val_auc": 0.0,
+    "observable_items": [
+      "iteration별 train/val AUC",
+      "iteration별 train/val binary_logloss",
+      "split/gain feature importance",
+      "총 트리 수",
+      "warnings"
+    ],
+    "not_observable_items": [
+      "개별 샘플 수준 leaf-wise 분할 이력 전체",
+      "조기 종료 미사용으로 인한 최적 수렴점 이후 추가 학습분 (단, 곡선상 최고점은 관측 가능)"
+    ]
+  },
+  "warnings": []
+}

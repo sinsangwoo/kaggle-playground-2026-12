@@ -1,0 +1,184 @@
+{
+  "experiment_id": "exp_20261221_002634_random_forest",
+  "model_key": "random_forest",
+  "model_name": "RandomForestClassifier",
+  "timestamp": "2026-12-21T00:33:05",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "split_config": {
+    "val_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "preprocessing": {
+    "numeric": "원본 수치형 20개 유지 (float32 변환, scaling 미적용)",
+    "categorical": "범주형 6개 + bool(uses_ai_tools_at_work) 1개를 OneHotEncoder(drop=None, handle_unknown='ignore', sparse_output=False)로 49개 더미 컬럼 변환 (Baseline의 drop='first'와 달리 트리 분할 대칭성을 위해 전체 범주 더미 유지)",
+    "final_input_columns": 69
+  },
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 16,
+    "min_samples_leaf": 10,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "oob_score": true,
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "hyperparameters_note": "559,751행 대용량 데이터와 15.7GB RAM 환경을 고려한 사전 고정 초기 설정(max_depth=16, min_samples_leaf=10). Validation 기반 튜닝 없음.",
+  "hyperparameters_full": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 16,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": true,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "timings": {
+    "preprocessing_sec": 2.285,
+    "fit_sec": 102.3805,
+    "train_predict_sec": 5.6953,
+    "val_predict_sec": 1.4153,
+    "test_predict_sec": 3.1089,
+    "curve_eval_sec": 33.3555
+  },
+  "model_size_mb": 256.169,
+  "train_metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.8921345772473612,
+    "pr_auc": 0.6793441724856901,
+    "log_loss": 0.3110992426410965,
+    "brier_score": 0.09580458635043655,
+    "threshold": 0.5,
+    "accuracy": 0.8658206952734341,
+    "precision": 0.801062443127321,
+    "recall": 0.32706094989456774,
+    "f1": 0.4644815366735353,
+    "tn": 452072,
+    "fp": 8089,
+    "fn": 67018,
+    "tp": 32572,
+    "pred_prob_stats": {
+      "mean": 0.1779641383124485,
+      "std": 0.17277077368327845,
+      "min": 0.002779574650667281,
+      "q01": 0.00903466107662889,
+      "q05": 0.01591211031126661,
+      "q25": 0.046772122951429,
+      "median": 0.11340573486535181,
+      "q75": 0.25681277996366136,
+      "q95": 0.554658081082481,
+      "q99": 0.7151309838336736,
+      "max": 0.9089432113654102
+    },
+    "pred_prob_by_class": {
+      "no_mean": 0.1291194762680368,
+      "no_std": 0.12269606298296011,
+      "no_median": 0.08550838026379752,
+      "yes_mean": 0.40365355021141974,
+      "yes_std": 0.19040307470100185,
+      "yes_median": 0.3966455431582692,
+      "mean_separation": 0.2745340739433829
+    }
+  },
+  "val_metrics": {
+    "official_metric_name": "ROC-AUC",
+    "roc_auc": 0.830784575830871,
+    "pr_auc": 0.5306160032702931,
+    "log_loss": 0.3566910891071791,
+    "brier_score": 0.11147475571669534,
+    "threshold": 0.5,
+    "accuracy": 0.8440880961568694,
+    "precision": 0.6604147129311243,
+    "recall": 0.2545688235530385,
+    "f1": 0.36748420015075084,
+    "tn": 111782,
+    "fp": 3259,
+    "fn": 18559,
+    "tp": 6338,
+    "pred_prob_stats": {
+      "mean": 0.17759175310471584,
+      "std": 0.16907062595421563,
+      "min": 0.0025803698709489253,
+      "q01": 0.00929607712521242,
+      "q05": 0.01649802734210798,
+      "q25": 0.048164103076680925,
+      "median": 0.11564071842795175,
+      "q75": 0.2574648398744749,
+      "q95": 0.5443787871282244,
+      "q99": 0.6988508932703864,
+      "max": 0.8845692185788807
+    },
+    "pred_prob_by_class": {
+      "no_mean": 0.13904882824768117,
+      "no_std": 0.1351499555214113,
+      "no_median": 0.08972223955232618,
+      "yes_mean": 0.35568616682838244,
+      "yes_std": 0.194127371153815,
+      "yes_median": 0.34048804821985934,
+      "mean_separation": 0.21663733858070128
+    }
+  },
+  "overfitting_gap": {
+    "roc_auc_train_minus_val": 0.061350001416490274,
+    "log_loss_val_minus_train": 0.04559184646608261,
+    "f1_train_minus_val": 0.09699733652278447,
+    "accuracy_train_minus_val": 0.021732599116564666
+  },
+  "training_observability": {
+    "stopping_condition": "n_estimators=200 도달 (병렬 독립 트리 배깅)",
+    "early_stopping_enabled": false,
+    "early_stopping_note": "Random Forest는 순차 부스팅 모델이 아닌 독립 트리 배깅 모델이므로 부스팅 기반 early stopping 개념이 적용되지 않음.",
+    "n_trees_built": 200,
+    "oob_score_accuracy": 0.8441164017572099,
+    "oob_roc_auc": 0.8301858879400024,
+    "oob_log_loss": 0.3568585729053283,
+    "oob_valid_samples": 559751,
+    "tree_depth_stats": {
+      "min": 16,
+      "mean": 16.0,
+      "max": 16
+    },
+    "tree_leaves_stats": {
+      "min": 6615,
+      "mean": 8112.115,
+      "max": 9193
+    },
+    "curve_eval_sec": 33.3555,
+    "observable_items": [
+      "OOB accuracy / ROC-AUC / LogLoss",
+      "트리 수 누적(10~200)에 따른 train/val 배깅 수렴 곡선",
+      "개별 트리 깊이·리프 수 분포",
+      "Gini(MDI) 중요도",
+      "warnings"
+    ],
+    "not_observable_items": [
+      "부스팅과 같은 반복별 잔차/그래디언트 감소 로그",
+      "순차적 학습률 수렴 및 early stopping 시점"
+    ]
+  },
+  "warnings": []
+}

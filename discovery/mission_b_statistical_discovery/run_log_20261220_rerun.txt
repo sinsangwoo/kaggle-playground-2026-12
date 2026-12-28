@@ -1,0 +1,33 @@
+[Mission B] Loading train.csv from C:\Github_public\kaggle-playground\2026-12\train.csv ...
+[Mission B] Loaded N=699,689, Pos=124,487 (17.7918%), Neg=575,202
+[0] ID check: r=-0.000774 (p=0.5173), rho=-0.000774, AUC=0.499416, decile range=0.00509
+[1] Running Univariate Feature <-> Target analysis ...
+[1] Done in 30.4s. Top 5 by AUC strength: engagement_score(0.7785), burnout_score(0.7784), manager_support_score(0.7136), work_life_balance_score(0.6812), overtime_hours_per_week(0.6643)
+[2] Running Feature <-> Feature relationship matrices ...
+[2] Done in 58.0s. Saved 378 rows to feature_relationships.csv
+[3] Running Nonlinear Relationship analysis (20 numeric) ...
+[3] Done in 17.2s. Top nonlinear: years_since_promotion(ΔAUC=0.00246, 약한 비단조/굴곡(Mild Non-monotonic)), years_at_company(ΔAUC=0.00084, 선형 근사(Linear/Near-linear)), business_travel_days_per_year(ΔAUC=0.00069, 거의 무관계(Flat/Weak)), training_hours(ΔAUC=0.00056, 선형 근사(Linear/Near-linear)), perceived_ai_job_risk(ΔAUC=0.00055, 선형 근사(Linear/Near-linear))
+[4] Running Interaction Candidate Screening on FULL 699,689 rows ...
+  [4A] Screening 190 num×num pairs (base, interaction, quad-controlled) ...
+    num×num progress: 50/190 (90.5s)
+    num×num progress: 100/190 (211.6s)
+    num×num progress: 150/190 (334.8s)
+    num×num progress: 190/190 (420.6s)
+  [4B] Screening 140 num×cat pairs (exact shared vs varying slope MLE) ...
+    num×cat done in 133.8s
+  [4C] Screening 21 cat×cat pairs (exact aggregated binomial MLE) ...
+    cat×cat done in 6.4s
+[4] Done in 562.5s. Total 351 pairs. Top 5 by ΔAUC: CC_018:department×uses_ai_tools_at_work(ΔAUC=0.00154), CC_013:education_level×job_role(ΔAUC=0.00152), CC_020:job_role×uses_ai_tools_at_work(ΔAUC=0.00094), CC_012:education_level×department(ΔAUC=0.00093), NC_084:business_travel_days_per_year×uses_ai_tools_at_work(ΔAUC=0.00090)
+[5] Running Redundancy & Multicollinearity analysis ...
+[5] Done in 43.6s. Condition number=37.56, High corr pairs=26, max VIF=5.52 (total_working_years)
+[6] Generating 5 Korean-font visualizations ...
+C:\Github_public\kaggle-playground\2026-12\mission_b_statistical_discovery\run_mission_b.py:2068: UserWarning: Glyph 8722 (\N{MINUS SIGN}) missing from font(s) Malgun Gothic.
+  plt.tight_layout(rect=[0, 0, 1, 0.955])
+C:\Github_public\kaggle-playground\2026-12\mission_b_statistical_discovery\run_mission_b.py:2069: UserWarning: Glyph 8722 (\N{MINUS SIGN}) missing from font(s) Malgun Gothic.
+  fig.savefig(PLOT_DIR / "05_multicollinearity_vif_r2.png", dpi=160)
+[6] Done in 9.3s. All 5 plots saved.
+[Mission B] COMPLETE in 725.2s! Summary saved to C:\Github_public\kaggle-playground\2026-12\mission_b_statistical_discovery\run_summary.json
+
+real	12m10.374s
+user	0m0.031s
+sys	0m0.000s

@@ -1,0 +1,29 @@
+# 대회 데이터와 원본 데이터셋 (재배포하지 않는다)
+data/
+
+# 데이터의 행을 그대로 담는 예측·제출 파일
+*oof_predictions*.csv
+*test_predictions*.csv
+*validation_predictions*.csv
+submission*.csv
+*.npy
+*.npz
+
+# 학습된 모델과 반복별 기록
+*.cbm
+*.joblib
+model.txt
+training_history.csv
+catboost_info/
+
+# 백업·캐시·개인 도구 설정
+*.zip
+*.tmp
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.ipynb_checkpoints/
+.omc/
+.claude/settings.local.json
+.env
+kaggle.json
