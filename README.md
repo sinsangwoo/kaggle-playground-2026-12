@@ -5,7 +5,7 @@
 ## 최종 조합 (2026-12-28)
 
 CatBoost + 소득 Feature, CatBoost 깊이 3 + 소득 Feature, LightGBM 잎 7의 예측을 같은 가중치로 평균합니다.
-OOF AUC는 0.835760(기준 CatBoost)에서 0.836494로 올랐습니다. Kaggle에는 제출하지 않았습니다.
+OOF AUC는 0.835760(기준 CatBoost)에서 0.836494로 올랐습니다. Kaggle 공개 리더보드 점수는 0.83770입니다(2026-12-29 제출).
 
 ## 기준 모델: CatBoostClassifier (2026-12-21 확정)
 
