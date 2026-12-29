@@ -2,7 +2,17 @@
 
 전체 과정과 결과는 [실험보고서](EXPERIMENT_REPORT.md)에, 실험 폴더 설명은 [experiments/README.md](experiments/README.md)에 있습니다.
 
-## 최종 조합 (2026-12-29)
+## 기준 (baseline, 2026-12-29부터)
+
+**앞으로의 실험은 모두 이 조합과 비교합니다.** 구성과 점수는 [`baseline.json`](baseline.json)에 있습니다.
+
+```powershell
+python baseline.py             # 저장된 예측으로 점수 확인
+python baseline.py --rebuild   # 없는 예측만 학습해서 채움
+python baseline.py --submit    # 기준의 제출 파일 만들기
+```
+
+새 예측은 `from baseline import compare; compare(예측_logit)`으로 비교합니다. 05~08단계 보고서의 점수는 당시 기준이던 CatBoost(OOF AUC 0.835760)와 비교한 값입니다.
 
 XGBoost와 신규 Feature(소득 토큰 보정)를 더한 네 모델의 평균입니다. OOF AUC는 0.836804로, 이전 조합(0.836494)보다 높습니다. 30% 구간에서도 +0.00031(95% 구간 +0.00021 ~ +0.00041) 높았습니다. Kaggle 공개 리더보드 점수는 0.83799입니다(2026-12-29 제출, 이전 0.83770).
 자세한 내용은 [08단계 보고서](experiments/08_xgb_reverse/REPORT.md)에 있습니다. 실험 과정은 `open_dashboard.bat`을 두 번 눌러 화면으로 볼 수 있습니다.
@@ -12,7 +22,7 @@ XGBoost와 신규 Feature(소득 토큰 보정)를 더한 네 모델의 평균�
 CatBoost + 소득 Feature, CatBoost 깊이 3 + 소득 Feature, LightGBM 잎 7의 예측을 같은 가중치로 평균합니다.
 OOF AUC는 0.835760(기준 CatBoost)에서 0.836494로 올랐습니다. Kaggle 공개 리더보드 점수는 0.83770입니다(2026-12-29 제출).
 
-## 기준 모델: CatBoostClassifier (2026-12-21 확정)
+## 처음의 기준 모델: CatBoostClassifier (2026-12-21 ~ 12-28)
 
 근거: `experiments/03_model_comparison/comparison_report.md`
 (단일 Holdout에서 CatBoost Val AUC 0.835631 > LightGBM 0.835142 > LogReg 0.831354,
@@ -50,7 +60,8 @@ Get-Content experiments\catboost_cv_<시각>_<id>\training.log -Wait -Tail 30
 ## 구조
 
 ```
-run_catboost.py                 진입점 (CLI 옵션 → 설정 덮어쓰기)
+baseline.json, baseline.py       지금의 기준: 구성, 점수, 비교·재생성·제출 파일
+run_catboost.py                 CatBoost 단독 학습 진입점 (CLI 옵션 → 설정 덮어쓰기)
 data/                           train.csv, test.csv, sample_submission.csv
 catboost_pipeline/
   config.py                     경로·K-Fold·CatBoost 하이퍼파라미터·로깅 설정 (한 곳에서 관리)

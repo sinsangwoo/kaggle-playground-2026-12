@@ -1,0 +1,14 @@
+{
+  "name": "네 모델 평균 (2026-12-29)",
+  "since": "2026-12-29",
+  "combine": "logit을 같은 가중치로 평균",
+  "cv": "StratifiedKFold 5, shuffle, seed 42",
+  "members": [
+    {"key": "v2", "model": "CatBoost 깊이 6", "features": "원본 27개 + V2(income_mod1000, income_value_cat)"},
+    {"key": "cat_d3__token", "model": "CatBoost 깊이 3", "features": "원본 27개, 예측에 소득 토큰 보정을 더함"},
+    {"key": "xgb_d3__token", "model": "XGBoost 깊이 3", "features": "원본 27개, 예측에 소득 토큰 보정을 더함"},
+    {"key": "xgb_d3__v2", "model": "XGBoost 깊이 3", "features": "원본 27개 + V2(퇴사율로 바꿔 넣음)"}
+  ],
+  "scores": {"oof_auc": 0.8368039417856474, "kaggle_public": 0.83799},
+  "previous": {"name": "CatBoost 깊이 6 V2 + CatBoost 깊이 3 V2 + LightGBM 잎 7", "oof_auc": 0.8364938836212162, "kaggle_public": 0.8377}
+}

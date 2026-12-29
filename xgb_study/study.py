@@ -85,6 +85,8 @@ def stage(key, status, result=None):
 
 def require(key):
     """이 단계가 '진행 중'일 때만 실행한다. 각 스크립트가 맨 처음에 부른다."""
+    if os.environ.get("BASELINE_REBUILD"):        # python baseline.py --rebuild 가 끝난 단계를 다시 만들 때
+        return
     plan = json.loads((OUT / "plan.json").read_text(encoding="utf-8"))
     now_on = [s["key"] for s in plan["stages"] if s["status"] == "진행 중"]
     if key not in now_on:
