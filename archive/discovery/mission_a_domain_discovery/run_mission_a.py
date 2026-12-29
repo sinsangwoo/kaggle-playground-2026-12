@@ -33,7 +33,7 @@ from sklearn.metrics import roc_auc_score
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_DIR = BASE_DIR / "mission_a_domain_discovery"
 PLOT_DIR = OUT_DIR / "plots"
-TRAIN_PATH = BASE_DIR.parent / "data" / "train.csv"
+TRAIN_PATH = BASE_DIR.parents[1] / "data" / "train.csv"
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 PLOT_DIR.mkdir(parents=True, exist_ok=True)

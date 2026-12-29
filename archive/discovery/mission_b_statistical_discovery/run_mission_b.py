@@ -38,7 +38,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 # ---------------------------------------------------------------------------
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
-TRAIN_PATH = PROJECT_ROOT.parent / "data" / "train.csv"
+TRAIN_PATH = PROJECT_ROOT.parents[1] / "data" / "train.csv"
 OUT_DIR = SCRIPT_DIR
 PLOT_DIR = OUT_DIR / "plots"
 PLOT_DIR.mkdir(parents=True, exist_ok=True)

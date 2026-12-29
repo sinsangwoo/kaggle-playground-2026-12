@@ -5,6 +5,8 @@
 - 데이터: 학습 699,689행, 테스트 299,867행, 원본 Feature 27개
 - 따로 밝히지 않은 점수는 교차검증(OOF, 학습에 쓰지 않은 Fold의 예측) 기준입니다. Kaggle 리더보드 점수는 1장 끝에 적었습니다.
 
+> 2026-12-29에 XGBoost와 신규 Feature를 더해 OOF AUC가 0.836804로, Kaggle 공개 점수가 0.83799로 올랐습니다. 이 문서는 07단계까지의 기록이며, 그 뒤는 [08단계 보고서](experiments/08_xgb_reverse/REPORT.md)에 있습니다.
+
 ## 1. 결론
 
 세 모델의 예측을 같은 가중치로 평균한 조합이 기준 CatBoost보다 높았습니다.
@@ -46,6 +48,7 @@
 | 5 | 후보 9개 검증 | 파생 변수가 도움이 되는가 | 9개 모두 탈락 | [05](experiments/05_feature_validation/REPORT.md) |
 | 6 | 평가표 발굴 | 90점을 넘는 Feature가 있는가 | 없음. 소득 끝 세 자리는 점수를 올림 | [06](experiments/06_feature_discovery/REPORT.md) |
 | 7 | 진단 우선 | 점수를 어디서 잃는가 | 표현 방식이 아니라 모델 설정과 소득 값 | [07](experiments/07_diagnosis_first/) |
+| 8 | XGBoost·역추적 | XGBoost와 합성 과정의 흔적이 점수를 더 올리는가 | 둘 다 올림. 새 최종 조합 | [08](experiments/08_xgb_reverse/REPORT.md) |
 
 ## 3. Feature 후보 검증 (5, 6번)
 

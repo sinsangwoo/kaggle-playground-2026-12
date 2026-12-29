@@ -11,6 +11,7 @@
 | [`05_feature_validation/`](05_feature_validation/) | 도메인·통계 후보 9개 검증 | 9개 모두 탈락 | `feature_validation_20261221` |
 | [`06_feature_discovery/`](06_feature_discovery/) | 평가표(90점) 기준 Feature 발굴과 재귀 발전 | 90점 초과 없음, V2는 OOF 상승 | `feature_discovery_20261227` |
 | [`07_diagnosis_first/`](07_diagnosis_first/) | 잃는 점수를 원인별로 분해한 뒤 조합 설계 | 최종 조합 | `diagnosis_first_20261228` |
+| [`08_xgb_reverse/`](08_xgb_reverse/REPORT.md) | XGBoost, 합성 과정 역추적, 효과 분리와 앙상블 | 새 최종 조합 (OOF AUC 0.836804) | |
 
 `catboost_runs_history.jsonl`, `experiment_history.jsonl`은 학습 스크립트가 이어서 적는 실행 이력입니다.
 

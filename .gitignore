@@ -30,3 +30,6 @@ kaggle.json
 
 # graphify
 graphify-out/
+
+# 제출 파일 모음
+submissions/

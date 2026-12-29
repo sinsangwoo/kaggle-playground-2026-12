@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent  # legacy/ 상위 = 프로젝트 루트
+PROJECT_DIR = Path(__file__).resolve().parents[2]  # archive/legacy/ 의 두 단계 위 = 프로젝트 루트
 
 
 @dataclass(frozen=True)

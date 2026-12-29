@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 # 1. 데이터 불러오기
-file_path = Path(__file__).resolve().parent.parent / "data" / "train.csv"
+file_path = Path(__file__).resolve().parents[2] / "data" / "train.csv"
 df = pd.read_csv(file_path)
 
 print("=" * 55)

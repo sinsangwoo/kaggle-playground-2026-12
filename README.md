@@ -2,7 +2,12 @@
 
 전체 과정과 결과는 [실험보고서](EXPERIMENT_REPORT.md)에, 실험 폴더 설명은 [experiments/README.md](experiments/README.md)에 있습니다.
 
-## 최종 조합 (2026-12-28)
+## 최종 조합 (2026-12-29)
+
+XGBoost와 신규 Feature(소득 토큰 보정)를 더한 네 모델의 평균입니다. OOF AUC는 0.836804로, 이전 조합(0.836494)보다 높습니다. 30% 구간에서도 +0.00031(95% 구간 +0.00021 ~ +0.00041) 높았습니다. Kaggle 공개 리더보드 점수는 0.83799입니다(2026-12-29 제출, 이전 0.83770).
+자세한 내용은 [08단계 보고서](experiments/08_xgb_reverse/REPORT.md)에 있습니다. 실험 과정은 `open_dashboard.bat`을 두 번 눌러 화면으로 볼 수 있습니다.
+
+## 이전 조합 (2026-12-28)
 
 CatBoost + 소득 Feature, CatBoost 깊이 3 + 소득 Feature, LightGBM 잎 7의 예측을 같은 가중치로 평균합니다.
 OOF AUC는 0.835760(기준 CatBoost)에서 0.836494로 올랐습니다. Kaggle 공개 리더보드 점수는 0.83770입니다(2026-12-29 제출).
@@ -54,14 +59,17 @@ catboost_pipeline/
   trainer.py                    K-Fold 학습 → OOF 평가 → Test 예측 평균 → 제출 파일 → 최종 요약
   analysis.py                   학습 완료 후 분석 (Feature Importance, 예측 분포·보정표)
   submission.py                 제출 파일 작성과 디스크 재검증
-diagnosis/                      진단 우선 방식: 손실 분해, 조합, 30% 구간 확인, 제출 파일, 진행상황 화면
-feature_validation/             Feature 검증 도구: 실행 큐(run_queue.py), 판정(analyze.py), 평가표(score.py), 진행상황 화면(dashboard.py)
+xgb_study/                      08단계: XGBoost, 합성 과정 역추적, 효과 분리와 앙상블, 실시간 화면
+diagnosis/                      07단계: 손실 분해, 조합, 30% 구간 확인, 제출 파일 (08단계도 common.py, progress.py를 쓴다)
+feature_validation/             05·06단계: 실행 큐(run_queue.py), 판정(analyze.py), 평가표(score.py)
 experiments/
-  01_ ~ 07_                     실험 단계별 폴더 (experiments/README.md)
-  catboost_cv_<시각>_<id>/       새 실행마다 새 폴더 (이전 결과 덮어쓰지 않음)
-  catboost_runs_history.jsonl   CatBoost 실행 이력 한 줄 요약
-discovery/                      Feature 후보 탐색 산출물 (mission_a, mission_b, ab_integration)
-legacy/                         CatBoost 확정 전의 스크립트 (참고용)
+  01_ ~ 08_                     실험 단계별 결과 (experiments/README.md)
+  catboost_cv_<시각>_<id>/       run_catboost.py를 실행할 때마다 새로 생기는 폴더 (이전 결과를 덮어쓰지 않음)
+submissions/                    제출 파일 (저장소에는 올리지 않음)
+archive/                        끝난 단계. 다시 쓰지 않는 코드와 산출물
+  discovery/                    Feature 후보 탐색 (mission_a, mission_b, ab_integration)
+  legacy/                       CatBoost 확정 전의 스크립트
+open_dashboard.bat              두 번 누르면 실시간 화면이 열린다 (http://127.0.0.1:8765)
 ```
 
 ### 실험 폴더 산출물
@@ -88,15 +96,15 @@ legacy/                         CatBoost 확정 전의 스크립트 (참고용)
   최종 결과의 Training AUC는 최종 모델로 학습 Fold를 다시 예측해 계산한다.
 - 오류가 나도 `finally`에서 ④ 최종 결과 섹션과 `run_metadata.json`을 남긴다.
 
-## legacy/ 와 discovery/
+## archive/
 
 | 파일·폴더 | 역할 |
 | :--- | :--- |
-| `legacy/baseline_config.py`, `train_baseline.py`, `observability.py` | Logistic Regression Baseline (Mission 01) |
-| `legacy/run_diagnostic_experiments.py` | 진단 실험 묶음 |
-| `legacy/run_nonlinear_comparison.py` | LightGBM·CatBoost·Random Forest 비교 (최종 모델 선정 근거) |
-| `legacy/mission_c_submission_pipeline/` | 모델 공용 제출 파이프라인 (LogReg·LightGBM, 전체 Train 재학습 방식) |
-| `legacy/REORG_20261227.md` | 2026-12-27 폴더 이동 기록과 수정 전 코드 백업 안내 |
-| `discovery/mission_a_domain_discovery/`, `mission_b_statistical_discovery/`, `ab_integration/` | 도메인·통계 기반 후보 탐색 |
+| `archive/legacy/baseline_config.py`, `train_baseline.py`, `observability.py` | Logistic Regression Baseline (Mission 01) |
+| `archive/legacy/run_diagnostic_experiments.py` | 진단 실험 묶음 |
+| `archive/legacy/run_nonlinear_comparison.py` | LightGBM·CatBoost·Random Forest 비교 (최종 모델 선정 근거) |
+| `archive/legacy/mission_c_submission_pipeline/` | 모델 공용 제출 파이프라인 (LogReg·LightGBM, 전체 Train 재학습 방식) |
+| `archive/legacy/REORG_20261227.md` | 2026-12-27 폴더 이동 기록과 수정 전 코드 백업 안내 |
+| `archive/discovery/mission_a_domain_discovery/`, `mission_b_statistical_discovery/`, `ab_integration/` | 도메인·통계 기반 후보 탐색 |
 
-데이터 경로는 `catboost_pipeline/config.py`(CatBoost)와 `legacy/baseline_config.py`(이전 스크립트)에서 `data/`를 가리킨다.
+데이터 경로는 `catboost_pipeline/config.py`(CatBoost)와 `archive/legacy/baseline_config.py`(이전 스크립트)에서 `data/`를 가리킨다.

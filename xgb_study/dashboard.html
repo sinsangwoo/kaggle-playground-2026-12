@@ -1,0 +1,162 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGBoost·역추적 실험</title><style>
+:root{--page:#f4f4f1;--surface:#fff;--ink:#121211;--ink2:#4b4a46;--muted:#6f6d67;--grid:#e4e3dd;--blue:#2a78d6;--orange:#eb6834;--gray:#b4b2aa;--good:#0a7a2f;--warnbg:#fff4d6;--soft:#eaf2fc;--line:#dddcd5}
+@media (prefers-color-scheme:dark){:root{--page:#0f0f0f;--surface:#1b1b1a;--ink:#f6f6f4;--ink2:#cbcac2;--muted:#a3a198;--grid:#2e2e2c;--blue:#5a9ff0;--orange:#e8743f;--gray:#6d6b65;--good:#4cc46a;--warnbg:#3a2f10;--soft:#1c2a3b;--line:#343431}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Pretendard","Segoe UI","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:920px;margin:0 auto;padding:22px 20px 60px}
+h1{font-size:20px;margin:0;font-weight:650}h2{font-size:18px;margin:30px 0 4px;font-weight:650}h3{font-size:16px;margin:0;font-weight:600}
+p{margin:0}.note{color:var(--muted);font-size:14px;max-width:70ch}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.now{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}.now .what{font-size:20px;font-weight:650;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin-top:16px}.steps button{padding:0;font-size:13px;color:var(--muted);line-height:1.35}
+.steps i{display:block;height:8px;border-radius:4px;background:var(--grid);margin-bottom:6px}.steps .done i{background:var(--good)}.steps .live i{background:var(--blue)}.steps .live{color:var(--ink);font-weight:600}.steps [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font-size:26px;line-height:1.2;font-weight:650}.kpi span{font-size:14px;color:var(--muted);display:block}
+nav{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line);overflow-x:auto}nav button{padding:9px 14px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}nav [aria-selected=true]{color:var(--ink);font-weight:650;border-color:var(--blue)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}.alert{background:var(--warnbg)}
+.big{font-size:18px;font-weight:600;margin-top:6px}.folds{display:flex;gap:4px;margin:10px 0}.folds i{flex:1;height:10px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--p),var(--grid) var(--p))}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,42%) 58px;gap:12px;align-items:center;padding:7px 0;width:100%;font-size:15px}.row+.row{border-top:1px solid var(--grid)}button.row:hover{background:var(--soft)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.track{position:relative;height:20px}.track i{position:absolute;top:5px;height:10px;border-radius:0 4px 4px 0;background:var(--blue);min-width:2px}.track i.old{background:var(--gray)}.track i.neg{border-radius:4px 0 0 4px;background:var(--orange)}
+.track u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink2)}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:8px 0}.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.hyp{width:100%;padding:0;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}.tag{font-size:13px;font-weight:600;border-radius:99px;padding:2px 0;text-align:center;background:var(--grid);color:var(--ink2)}.tag.ok{background:var(--good);color:var(--surface)}.tag.live{background:var(--blue);color:var(--surface)}
+dl{margin:14px 0 0;display:grid;grid-template-columns:84px 1fr;gap:8px 14px;font-size:15px}dt{color:var(--muted)}dd{margin:0;max-width:62ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pills button{padding:5px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--surface)}.pills [aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.log{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:12px 0}.log+.log{border-top:1px solid var(--grid)}.log time{color:var(--muted);font-size:14px;padding-top:2px}.log p+p{color:var(--ink2);font-size:15px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin-top:8px}th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500;font-size:14px}td b{font-size:17px}
+.chart{position:relative;margin-top:8px}svg{display:block;width:100%;height:auto}.tip{position:absolute;top:0;display:none;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}pre{font-size:13px;white-space:pre-wrap;color:var(--ink2);margin:8px 0 0}summary{cursor:pointer}
+@media (max-width:640px){main{padding:14px 12px 50px}.kpis{gap:8px}.kpi{padding:10px 12px}.kpi span{font-size:13px;line-height:1.4}.now .what{font-size:18px}.steps{grid-template-columns:repeat(4,1fr);row-gap:12px}.row{grid-template-columns:1fr 58px}.row .track{grid-column:1/3;grid-row:2}.hyp{grid-template-columns:1fr}.tag{width:64px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}.log{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="top"><h1>XGBoost·역추적 실험</h1><span class="note" id="stamp">연결 중</span></div>
+<div id="alerts"></div>
+<section class="now"><p class="what" id="what"></p><p class="note" id="whatNote"></p><div class="steps" id="steps"></div><div id="stepDetail"></div></section>
+<section class="kpis" id="kpis"></section>
+<nav role="tablist" id="tabs"></nav><div id="view"></div>
+</main><script>
+/* 점수 단위: AUC 차이 0.0001을 1점으로 보여준다 */
+let data=null,raw="",tab=decodeURIComponent(location.hash.slice(1))||"지금",step=null,open=null,scoreKind="전체",hypKind="전체",hover=false;
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const n=document.createElement(t);for(const a in p)a.includes("-")||a==="role"?n.setAttribute(a,p[a]):n[a]=p[a];n.append(...k.flat().filter(x=>x!=null&&x!==false));return n;};
+const P=v=>v==null?"–":(v>0?"+":v<0?"−":"")+Math.abs(v*1e4).toFixed(1);
+const dur=s=>s<60?s+"초":s<3600?Math.floor(s/60)+"분":Math.floor(s/3600)+"시간 "+Math.floor(s%3600/60)+"분";
+const head=(t,n)=>[el("h2",{textContent:t}),n?el("p",{className:"note",textContent:n}):null];
+const dl=rows=>el("dl",{},rows.filter(r=>r[1]).flatMap(([a,b])=>[el("dt",{textContent:a}),el("dd",{textContent:b})]));
+/* 가로 막대 한 줄. lo~hi는 막대가 그려지는 범위, mark는 비교 눈금 */
+function row(label,v,lo,hi,{old,mark,onclick,text,title}={}){
+  const x=a=>(Math.min(hi,Math.max(lo,a))-lo)/(hi-lo)*100,t=el("span",{className:"track"}),i=el("i",{className:v<0?"neg":old?"old":""});
+  i.style.left=Math.min(x(0),x(v))+"%";i.style.width=Math.abs(x(v)-x(0))+"%";t.append(i);
+  if(mark!=null){const u=el("u");u.style.left=x(mark)+"%";t.append(u);}
+  return el(onclick?"button":"div",{className:"row",onclick,title:title||""},el("span",{textContent:label}),t,el("span",{className:"v",textContent:text||P(v)}));
+}
+const NS="http://www.w3.org/2000/svg",sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+function lines(series,{fx,fy,h=170,label}){
+  const box=el("div",{className:"chart"}),all=series.flatMap(s=>s.pts);if(all.length<3)return el("p",{className:"note",textContent:"곡선은 조금 더 학습하면 그려집니다."});
+  const W=640,L=66,R=12,T=10,B=26,xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),lo=Math.min(...ys),hi=Math.max(...ys);
+  const x=v=>L+(v-x0)/(x1-x0||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo||1)*(h-T-B),svg=sv("svg",{viewBox:`0 0 ${W} ${h}`,role:"img","aria-label":label});
+  const txt=(a,b,t,c)=>{const e=sv("text",{x:a,y:b,"text-anchor":c,"font-size":13,fill:"var(--muted)"});e.textContent=t;svg.append(e);};
+  [lo,hi].forEach(v=>{svg.append(sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--grid)"}));txt(L-8,y(v)+4,fy(v),"end");});txt(L,h-6,fx(x0),"start");txt(W-R,h-6,fx(x1),"end");
+  series.forEach(s=>svg.append(sv("path",{fill:"none",stroke:s.color,"stroke-width":2,d:s.pts.map((v,i)=>(i?"L":"M")+x(v[0]).toFixed(1)+" "+y(v[1]).toFixed(1)).join("")})));
+  const tip=el("div",{className:"tip"});
+  svg.onpointermove=e=>{hover=true;const r=svg.getBoundingClientRect(),w=x0+((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(x1-x0),near=p=>p.reduce((m,v)=>Math.abs(v[0]-w)<Math.abs(m[0]-w)?v:m),a=near(series[0].pts);
+    tip.textContent=fx(a[0])+" · "+series.map(s=>(s.name?s.name+" ":"")+fy(near(s.pts)[1])).join(" · ");tip.style.display="block";tip.style.left=Math.max(0,Math.min(x(a[0])/W*r.width+8,r.width-tip.offsetWidth-4))+"px";};
+  svg.onpointerleave=()=>{hover=false;tip.style.display="none";};
+  if(series.length>1)box.append(el("div",{className:"key"},series.map(s=>{const i=el("i");i.style.background=s.color;return el("span",{},i,s.name);})));
+  box.append(svg,tip);return box;
+}
+const running=()=>data.jobs.filter(j=>j.status==="running"),queued=()=>data.jobs.filter(j=>j.status==="queued"),broken=()=>data.jobs.filter(j=>["failed","stopped"].includes(j.status));
+/* 점수표에 올릴 모든 것: 예전 결과 + 새 모델 + 앙상블 */
+function scores(){const r=data.results,o=[];
+  for(const [k,v] of Object.entries(r.reference||{}))o.push({name:k,v:v.delta,old:true,kind:v.kind,note:v.note});
+  for(const [k,v] of Object.entries(r.model||{}))if(v.delta!=null&&(v.seed||"42")==="42")o.push({name:k,v:v.delta,kind:"단독 모델",m:v});
+  for(const [k,v] of Object.entries(r.design||{}))o.push({name:k,v:v.delta,kind:"앙상블",note:v.note});
+  return o.sort((a,b)=>b.v-a.v);}
+function header(){
+  const s=data.plan.stages,live=s.filter(x=>x.status==="진행 중"),a=data.activity||{};
+  $("what").textContent=a.text||(live.length?live.map(x=>x.title).join(", ")+" 진행 중":s.every(x=>x.status==="완료")?"모든 단계가 끝났습니다":"다음 단계를 준비하고 있습니다");
+  $("whatNote").textContent=(a.why||"")+(running().length?` 학습 ${running().length}개가 함께 돌고 있습니다.`:"");
+  $("steps").style.setProperty("--n",s.length);
+  $("steps").replaceChildren(...s.map(x=>el("button",{type:"button","aria-pressed":step===x.key,className:x.status==="완료"?"done":x.status==="진행 중"?"live":"",title:x.status,onclick:()=>{step=step===x.key?null:x.key;render();}},el("i"),(x.status==="완료"?"✓ ":"")+x.short)));
+  const d=s.find(x=>x.key===step);
+  $("stepDetail").replaceChildren(...(d?[el("h3",{textContent:`${d.title} (${d.status})`,style:"margin-top:18px"}),dl([["알고 싶은 것",d.question],["하는 이유",d.why],["방법",d.how],["판단 기준",d.rule],["결과",d.result||"아직 없습니다."]])]:[]));
+  const bad=broken(),quiet=live.length&&!running().length&&data.idle>900;
+  $("alerts").replaceChildren(...bad.map(j=>el("div",{className:"card alert"},el("h3",{textContent:"⚠ 학습이 멈췄습니다: "+j.title}),el("p",{textContent:j.error||"결과 없이 프로세스가 끝났습니다. 끝난 Fold까지는 저장되어 있어 이어서 돌릴 수 있습니다."}))),...(quiet?[el("div",{className:"card alert"},el("h3",{textContent:`⚠ ${dur(data.idle)} 동안 새 기록이 없습니다`}),el("p",{textContent:"진행 중인 단계가 있지만 돌고 있는 학습이 없습니다."}))]:[]));
+  const all=scores(),best=all.filter(x=>!x.old)[0],old=all.filter(x=>x.old)[0],h=data.hypotheses,ok=h.filter(x=>x.status.startsWith("통과")).length;
+  const k=(b,t,n)=>el("div",{className:"kpi"},el("span",{textContent:t}),el("b",{textContent:b}),el("span",{textContent:n}));
+  $("kpis").replaceChildren(k(old?P(old.v):"–","넘어야 할 점수",old?old.name:""),k(best?P(best.v):"–","이번 실험 최고",best?best.name:"아직 없습니다"),k(`${ok} / ${h.length}`,"통과한 가설","합성 과정 역추적"));
+}
+function viewNow(){
+  const o=[],ch=[...data.decisions].reverse().find(d=>d.kind==="방식 변경");
+  if(data.results.conclusion)o.push(...head("결론"),el("div",{className:"card"},dl(Object.entries(data.results.conclusion).map(([k,v])=>[k,v.note]))));
+  o.push(...head("돌고 있는 학습"));
+  for(const j of running()){const c=j.curve.slice(Math.floor(j.curve.length/4));
+    o.push(el("div",{className:"card"},el("h3",{textContent:j.title}),el("p",{className:"note",textContent:j.silent>240?`⚠ ${dur(j.silent)}째 새 기록이 없습니다`:`${dur(j.elapsed)} 지남 · ${j.eta?"끝나는 시각 "+j.eta+" 예상":"끝나는 시각은 첫 Fold가 끝나면 나옵니다"}`}),
+      el("p",{className:"big",textContent:j.fold?`5개 Fold 중 ${j.fold}번째 · 반복 ${j.iteration.toLocaleString()}회`:"Feature를 만들고 있습니다"}),
+      el("div",{className:"folds"},Array.from({length:j.folds},(_,k)=>{const i=el("i"),d=j.results.find(r=>r.fold===k+1);i.style.setProperty("--p",d?"100%":j.fold===k+1?Math.min(92,j.iteration/30)+"%":"0%");i.title=`Fold ${k+1}: ${d?"끝남 "+P(d.auc-d.base)+"점":j.fold===k+1?"학습 중":"대기"}`;return i;})),
+      j.results.length?el("p",{textContent:"끝난 Fold의 점수: "+j.results.map(r=>P(r.auc-r.base)).join(", ")}):null,
+      el("details",{open:open==="c"+j.key,ontoggle:e=>{open=e.target.open?"c"+j.key:open==="c"+j.key?null:open;}},el("summary",{className:"note",textContent:"학습 곡선 보기"}),lines([{color:"var(--blue)",pts:c}],{fx:v=>v+"회",fy:v=>v.toFixed(4),label:j.title+" 학습 곡선"}),el("p",{className:"note",textContent:"멈출 시점을 정하려고 떼어 둔 5% 행의 AUC입니다. 위의 점수와 바로 비교할 수 없습니다."}))));}
+  if(!running().length)o.push(el("p",{className:"note",textContent:"지금은 돌고 있는 학습이 없습니다."}));
+  if(queued().length)o.push(el("p",{className:"note",textContent:"다음 차례: "+queued().map(j=>j.title).join(", "),style:"margin-top:10px"}));
+  if(ch)o.push(...head("진행 방식이 바뀐 곳"),el("div",{className:"card"},el("h3",{textContent:ch.what}),el("p",{className:"note",textContent:ch.at+" · "+ch.why})));
+  const news=data.hypotheses.filter(h=>h.result&&h.at).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,3);
+  if(news.length)o.push(...head("최근에 알아낸 것"),...news.map(h=>el("div",{className:"card"},el("h3",{textContent:h.title}),el("p",{textContent:h.learned||h.result}),el("p",{className:"note",textContent:`${h.at} · ${h.status}`}))));
+  return o;
+}
+function viewScore(){
+  const r=data.results,all=scores(),old=all.filter(x=>x.old)[0],show=all.filter(x=>scoreKind==="전체"||x.kind===scoreKind),hi=Math.max(...all.map(x=>x.v),.0001)*1.05,lo=Math.min(0,...show.map(x=>x.v)),o=[];
+  if(r.verify)o.push(...head("고를 때 쓰지 않은 30% 행에서 확인","최종 조합 하나만 한 번 계산했습니다."),el("div",{className:"card"},Object.entries(r.verify).map(([k,v])=>[row(k,v.delta,0,hi),el("p",{className:"note",textContent:v.note})])));
+  o.push(...head("모든 점수","기준 CatBoost(원본 27개)보다 AUC가 얼마나 높은지입니다. 1점은 AUC 0.0001입니다. 고르는 데 쓰는 70% 행에서 잰 값입니다."),
+    el("div",{className:"pills"},["전체","단독 모델","앙상블"].map(k=>el("button",{type:"button","aria-pressed":scoreKind===k,textContent:k,onclick:()=>{scoreKind=k;render();}}))));
+  const key=el("div",{className:"key"});[["var(--blue)","이번 실험"],["var(--gray)","예전 결과"],["var(--ink2)","세로선: 넘어야 할 점수"]].forEach(([c,t],i)=>{const m=el("i");m.style.background=c;if(i===2)m.style.width="2px";key.append(el("span",{},m,t));});
+  o.push(key);const card=el("div",{className:"card"});
+  show.forEach(x=>{const id="s"+x.name,c=x.m||x.note;card.append(row(x.name,x.v,lo,hi,{old:x.old,mark:old&&old.v,onclick:c?()=>{open=open===id?null:id;render();}:null}));
+    if(open===id){const f=data.folds[x.name],d=el("div",{style:"padding:4px 0 16px 14px"});if(x.note)d.append(el("p",{className:"note",textContent:x.note}));
+      if(x.m){d.append(el("p",{textContent:`기준과 반반 섞으면 ${P(x.m.blend)}점 · 5개 Fold 중 ${x.m.up}개에서 기준보다 높음`}));
+        if(f)d.append(el("h3",{textContent:"Fold별 점수 (전체 행)",style:"margin-top:12px"}),...Object.entries(f).map(([k,[a,b]])=>row("Fold "+k,a-b,Math.min(0,lo),hi*1.2)));
+        if(x.m.top)d.append(el("h3",{textContent:"많이 쓴 Feature",style:"margin-top:12px"}),...Object.entries(x.m.top).slice(0,8).map(([k,v])=>row(k,v,0,.4,{text:(v*100).toFixed(1)+"%"})));}
+      card.append(d);}});
+  o.push(card);
+  if(r.ablation){const e=Object.entries(r.ablation).sort((a,b)=>b[1].delta-a[1].delta);o.push(...head("하나씩 빼면 얼마나 떨어지나","최종 조합에서 XGBoost, 신규 Feature, 각 모델을 뺐을 때의 점수입니다. 많이 짧아질수록 그 요소가 중요합니다."),el("div",{className:"card"},e.map(([k,v])=>row(k+(v.loss?` (${P(-v.loss)})`:""),v.delta,0,e[0][1].delta*1.05,{old:v.loss>0}))));}
+  if(r.validation){const e=Object.entries(r.validation),m=Math.max(...e.map(([,v])=>v.gain))*1.1;o.push(...head("신규 Feature 검증","원래 예측에 소득 토큰 보정을 더했을 때 오른 점수입니다. 세 모델의 평균이며, 회색은 내용을 섞은 가짜입니다. 채택안이 회색보다 길어야 진짜 효과입니다."),el("div",{className:"card"},e.map(([k,v])=>row(k,v.gain,0,m,{old:v.control}))));}
+  if(r.factorial){const f=r.factorial;o.push(...head("무엇 덕분에 올랐나",f.note),el("div",{className:"card scroll"},el("table",{},el("tr",{},["",...f.cols].map(h=>el("th",{textContent:h}))),f.rows.map(x=>el("tr",{},el("td",{textContent:x.name}),x.cells.map(c=>el("td",{},c?el("b",{textContent:P(c.delta)}):"–"))))),...(f.lines||[]).map(t=>el("p",{textContent:t,style:"margin-top:10px"}))));}
+  return o;
+}
+const kindOf=s=>s.startsWith("통과")?"통과":s.startsWith("기각")?"기각":"진행 중";
+function viewHyp(){
+  const h=data.hypotheses,sc=Object.entries(data.results.screen||{}),o=[...head("합성 데이터에 남은 흔적 찾기","가설을 세우고, 뜻 없는 값으로 만든 대조보다 큰 이득이 나는지 확인합니다. 누르면 이유와 측정값이 나옵니다."),
+    el("div",{className:"pills"},["전체","통과","진행 중","기각"].map(k=>el("button",{type:"button","aria-pressed":hypKind===k,textContent:`${k} ${k==="전체"?h.length:h.filter(x=>kindOf(x.status)===k).length}`,onclick:()=>{hypKind=k;render();}})))];
+  const rank={"통과":0,"진행 중":1,"기각":2};
+  h.filter(x=>hypKind==="전체"||kindOf(x.status)===hypKind).sort((a,b)=>rank[kindOf(a.status)]-rank[kindOf(b.status)]).forEach(x=>{const k=kindOf(x.status),id="h"+x.id,on=open===id,p=h.find(y=>y.id===x.parent);
+    const c=el("div",{className:"card"},el("button",{type:"button",className:"hyp","aria-expanded":on,onclick:()=>{open=on?null:id;render();}},el("span",{className:"tag"+(k==="통과"?" ok":k==="진행 중"?" live":""),textContent:k}),el("span",{},el("h3",{textContent:`${on?"▾":"▸"} ${x.title}`}),el("p",{className:"note",textContent:on?"":x.learned||x.hypothesis}))));
+    if(on){c.append(dl([["가설",x.hypothesis],["세운 이유",x.why],["이어진 곳",p&&p.title],["시험 방법",x.test],["결과",x.result||"아직 없습니다."],["배운 점",x.learned]]));
+      const m=sc.filter(([,v])=>v.h===x.id).sort((a,b)=>(b[1].gain||0)-(a[1].gain||0)),mark=el("i");mark.style.cssText="width:2px;background:var(--ink2)";
+      if(m.length)c.append(el("h3",{textContent:"측정값",style:"margin-top:16px"}),el("div",{className:"key"},el("span",{},mark,"세로선: 대조에서 우연히 나온 가장 큰 값")),...m.map(([n,v])=>row(n,v.gain,-.00005,.00035,{mark:v.null_max,title:v.over_v2!=null?`V2를 이미 쓴 모델 위에서는 ${P(v.over_v2)}점`:""})));}
+    o.push(c);});
+  return o;
+}
+function viewCompare(){
+  const c=data.results.compare;if(!c)return [...head("CatBoost와 XGBoost의 차이"),el("p",{className:"note",textContent:"두 모델의 학습이 끝나면 여기에 비교가 나옵니다."})];
+  const o=[...head("CatBoost와 XGBoost의 차이",c.title)],pct=(v,d=1)=>(v*100).toFixed(d)+"%";
+  if(c.summary)o.push(...Object.entries(c.summary).filter(([k])=>k!=="at").map(([k,v])=>el("div",{className:"card"},el("p",{className:"note",textContent:k}),el("p",{className:"big",textContent:v.value,style:"margin:0"}),el("p",{textContent:v.note}))));
+  if(c.importance)o.push(...head("무엇을 보고 예측하나","각 모델이 그 열로 줄인 오차의 비중입니다."),el("div",{className:"card scroll"},el("table",{},el("tr",{},["열","CatBoost","XGBoost"].map(t=>el("th",{textContent:t}))),c.importance.rows.map(x=>el("tr",{},el("td",{textContent:x[0]}),el("td",{textContent:pct(x[1])}),el("td",{textContent:pct(x[2])}))))));
+  if(c.segments){const m=Math.max(...c.segments.rows.map(x=>Math.abs(x[2])));o.push(...head("어떤 집단에서 XGBoost가 나은가","파란색은 XGBoost가, 주황색은 CatBoost가 더 높은 집단입니다."),el("div",{className:"card"},c.segments.rows.map(x=>row(`${x[0]} (${x[1].toLocaleString()}행)`,x[2],-m,m))));}
+  if(c.calibration)o.push(...head("예측 확률이 실제 퇴사율과 맞나","0에 가까울수록 정확합니다. 위쪽은 실제 퇴사율이 예측보다 높은 구간입니다."),el("div",{className:"card"},lines([{name:"CatBoost",color:"var(--blue)",pts:c.calibration.cat},{name:"XGBoost",color:"var(--orange)",pts:c.calibration.xgb}],{fx:v=>"예측 "+pct(v,0),fy:v=>(v*100).toFixed(2)+"%p",h:220,label:"보정 곡선"})));
+  if(c.disagree)o.push(...head("의견이 갈릴 때 누가 맞나"),el("div",{className:"card scroll"},el("table",{},el("tr",{},["XGBoost가 본 위험","행 수","실제 퇴사율","CatBoost 예측","XGBoost 예측"].map(t=>el("th",{textContent:t}))),c.disagree.rows.map(x=>el("tr",{},el("td",{textContent:x[0]}),el("td",{textContent:x[1].toLocaleString()}),x.slice(2).map(z=>el("td",{textContent:pct(z)})))))));
+  return o;
+}
+function viewLog(){
+  const known=["model","design","reference","verify","factorial","ablation","validation","screen","compare","conclusion","note"],extra=Object.entries(data.results).filter(([k])=>!known.includes(k));
+  return [...head("결정과 이유","진행 방식을 바꾼 것도 모두 여기에 남습니다. 최근 것이 위입니다."),el("div",{className:"card"},[...data.decisions].reverse().map(d=>el("div",{className:"log"},el("time",{textContent:d.at}),el("div",{},el("p",{textContent:(d.kind?`[${d.kind}] `:"")+d.what}),el("p",{textContent:d.why}))))),
+    ...extra.flatMap(([k,v])=>[...head(k,"새로 추가된 측정입니다."),el("div",{className:"card"},el("pre",{textContent:JSON.stringify(v,null,1).slice(0,3000)}))]),
+    ...head("실행 기록"),el("details",{className:"card",open:open==="log",ontoggle:e=>{open=e.target.open?"log":open==="log"?null:open;}},el("summary",{textContent:"최근 60줄 보기"}),el("pre",{textContent:data.log.join("\n")}))];
+}
+const TABS={"지금":viewNow,"점수":viewScore,"역추적":viewHyp,"모델 비교":viewCompare,"결정 기록":viewLog};
+function render(){
+  if(!data)return;if(!TABS[tab])tab="지금";header();
+  $("tabs").replaceChildren(...Object.keys(TABS).map(k=>el("button",{type:"button",role:"tab","aria-selected":tab===k,textContent:k,onclick:()=>{tab=k;history.replaceState(null,"","#"+encodeURIComponent(k));render();}})));
+  $("view").replaceChildren(...TABS[tab]().filter(Boolean));
+}
+async function tick(){
+  try{data=await(await fetch("/api",{cache:"no-store"})).json();$("stamp").textContent=`${data.now} 갱신 · 남은 메모리 ${data.memory.free_gb}GB`;
+    const {now,memory,idle,...rest}=data,t=JSON.stringify(rest);if(t!==raw&&!hover){raw=t;render();}}
+  catch(e){$("stamp").textContent="⚠ 화면 서버가 꺼졌습니다. open_dashboard.bat을 다시 실행해 주세요.";console.error(e);}
+}
+tick();setInterval(tick,3000);
+</script></body></html>

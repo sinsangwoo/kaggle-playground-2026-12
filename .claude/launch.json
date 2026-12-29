@@ -4,7 +4,7 @@
     {
       "name": "progress-dashboard",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["diagnosis/dashboard.py"],
+      "runtimeArgs": ["xgb_study/dashboard.py"],
       "port": 8765
     }
   ]
